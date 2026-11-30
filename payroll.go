@@ -179,23 +179,32 @@ func (r publicPayrollListJSON) RawJSON() string {
 
 type PublicPayrollDetail struct {
 	// The tag of the payroll.
-	ID               string      `json:"id" api:"required"`
-	ApprovalDeadline string      `json:"approvalDeadline" api:"required,nullable"`
-	Description      string      `json:"description" api:"required,nullable"`
-	FundingCurrency  interface{} `json:"fundingCurrency" api:"required"`
-	FundingMethod    interface{} `json:"fundingMethod" api:"required"`
+	ID               string `json:"id" api:"required"`
+	ApprovalDeadline string `json:"approvalDeadline" api:"required,nullable"`
+	Description      string `json:"description" api:"required,nullable"`
+	// The currency the employer uses to fund the payroll. Every amount in totals uses
+	// this currency.
+	FundingCurrency PublicPayrollCurrency `json:"fundingCurrency" api:"required"`
+	// How the employer funds this payroll.
+	FundingMethod PublicPayrollFundingMethod `json:"fundingMethod" api:"required"`
 	// The cadence at which workers are paid.
-	PayFrequency   PublicPayFrequency      `json:"payFrequency" api:"required,nullable"`
-	PayPeriod      interface{}             `json:"payPeriod" api:"required"`
-	PaycheckCount  int64                   `json:"paycheckCount" api:"required"`
-	Payday         string                  `json:"payday" api:"required"`
-	ReopenDeadline string                  `json:"reopenDeadline" api:"required,nullable"`
-	Status         interface{}             `json:"status" api:"required"`
-	Subtype        interface{}             `json:"subtype" api:"required"`
-	Timeline       interface{}             `json:"timeline" api:"required"`
-	Totals         interface{}             `json:"totals" api:"required"`
-	Type           interface{}             `json:"type" api:"required"`
-	JSON           publicPayrollDetailJSON `json:"-"`
+	PayFrequency PublicPayFrequency `json:"payFrequency" api:"required,nullable"`
+	// The inclusive work period covered by this payroll.
+	PayPeriod      PublicPayPeriod `json:"payPeriod" api:"required"`
+	PaycheckCount  int64           `json:"paycheckCount" api:"required"`
+	Payday         string          `json:"payday" api:"required"`
+	ReopenDeadline string          `json:"reopenDeadline" api:"required,nullable"`
+	// The current processing status of this payroll.
+	Status PublicPayrollStatus `json:"status" api:"required"`
+	// The business purpose of this payroll.
+	Subtype PublicPayrollSubtype `json:"subtype" api:"required"`
+	// Approval timing for this payroll.
+	Timeline PublicPayrollTimeline `json:"timeline" api:"required"`
+	// Employer-facing payroll totals and the provider-reported cash requirement.
+	Totals PublicPayrollDetailTotals `json:"totals" api:"required"`
+	// Whether this payroll is calculated through US or global payroll.
+	Type PublicPayrollType       `json:"type" api:"required"`
+	JSON publicPayrollDetailJSON `json:"-"`
 }
 
 // publicPayrollDetailJSON contains the JSON metadata for the struct [PublicPayrollDetail]
@@ -253,21 +262,27 @@ func (r publicPaycheckListJSON) RawJSON() string {
 
 type PublicPaycheckDetail struct {
 	// The tag of the paycheck.
-	ID             string      `json:"id" api:"required"`
-	Benefits       interface{} `json:"benefits" api:"required"`
-	Deductions     interface{} `json:"deductions" api:"required"`
-	Description    string      `json:"description" api:"required,nullable"`
-	Earnings       interface{} `json:"earnings" api:"required"`
-	ExchangeRates  interface{} `json:"exchangeRates" api:"required"`
-	Payday         string      `json:"payday" api:"required"`
-	PaymentMethod  interface{} `json:"paymentMethod" api:"required"`
-	Payroll        interface{} `json:"payroll" api:"required"`
-	Reimbursements interface{} `json:"reimbursements" api:"required"`
-	ReportedHours  float64     `json:"reportedHours" api:"required,nullable"`
-	Status         interface{} `json:"status" api:"required"`
-	Taxes          interface{} `json:"taxes" api:"required"`
-	Totals         interface{} `json:"totals" api:"required"`
-	Worker         interface{} `json:"worker" api:"required"`
+	ID            string      `json:"id" api:"required"`
+	Benefits      interface{} `json:"benefits" api:"required"`
+	Deductions    interface{} `json:"deductions" api:"required"`
+	Description   string      `json:"description" api:"required,nullable"`
+	Earnings      interface{} `json:"earnings" api:"required"`
+	ExchangeRates interface{} `json:"exchangeRates" api:"required"`
+	Payday        string      `json:"payday" api:"required"`
+	// How this paycheck is intended to be delivered.
+	PaymentMethod PublicPaycheckPaymentMethod `json:"paymentMethod" api:"required"`
+	// The payroll containing this paycheck.
+	Payroll        PublicPaycheckPayroll `json:"payroll" api:"required"`
+	Reimbursements interface{}           `json:"reimbursements" api:"required"`
+	ReportedHours  float64               `json:"reportedHours" api:"required,nullable"`
+	// The paycheck's current processing status.
+	Status PublicPaycheckStatus `json:"status" api:"required"`
+	Taxes  interface{}          `json:"taxes" api:"required"`
+	// Category totals grouped by calculation currency and converted to payroll funding
+	// currency.
+	Totals PublicPaycheckDetailTotals `json:"totals" api:"required"`
+	// The worker and classification associated with this paycheck.
+	Worker PublicPaycheckWorker `json:"worker" api:"required"`
 	// Employee YTD amounts for the selected US W-2 paystub. Groups with a nonzero
 	// current or YTD amount are included, including historical-only groups with no
 	// amount on this paycheck.
@@ -580,15 +595,20 @@ func (r publicPayrollTimelineJSON) RawJSON() string {
 
 type PublicPaycheckPayroll struct {
 	// The tag of the payroll.
-	ID              string      `json:"id" api:"required"`
-	FundingCurrency interface{} `json:"fundingCurrency" api:"required"`
+	ID string `json:"id" api:"required"`
+	// The currency the employer uses to fund the parent payroll.
+	FundingCurrency PublicPayrollCurrency `json:"fundingCurrency" api:"required"`
 	// The cadence at which workers are paid.
-	PayFrequency PublicPayFrequency        `json:"payFrequency" api:"required,nullable"`
-	PayPeriod    interface{}               `json:"payPeriod" api:"required"`
-	Status       interface{}               `json:"status" api:"required"`
-	Subtype      interface{}               `json:"subtype" api:"required"`
-	Type         interface{}               `json:"type" api:"required"`
-	JSON         publicPaycheckPayrollJSON `json:"-"`
+	PayFrequency PublicPayFrequency `json:"payFrequency" api:"required,nullable"`
+	// The work period covered by the parent payroll.
+	PayPeriod PublicPayPeriod `json:"payPeriod" api:"required"`
+	// The current status of the parent payroll.
+	Status PublicPayrollStatus `json:"status" api:"required"`
+	// The business purpose of the payroll containing this paycheck.
+	Subtype PublicPayrollSubtype `json:"subtype" api:"required"`
+	// Whether this paycheck is calculated through US or global payroll.
+	Type PublicPayrollType         `json:"type" api:"required"`
+	JSON publicPaycheckPayrollJSON `json:"-"`
 }
 
 // publicPaycheckPayrollJSON contains the JSON metadata for the struct [PublicPaycheckPayroll]
@@ -698,8 +718,11 @@ func (r PublicPaycheckPaymentMethod) IsKnown() bool {
 }
 
 type PublicPaycheckDetailTotals struct {
-	ByCurrency        interface{}                    `json:"byCurrency" api:"required"`
-	InFundingCurrency interface{}                    `json:"inFundingCurrency" api:"required"`
+	ByCurrency interface{} `json:"byCurrency" api:"required"`
+	// Authoritative category totals in the parent payroll funding currency. Each
+	// category is subtotaled by calculation currency, converted once, rounded to
+	// funding-currency minor units, and then summed.
+	InFundingCurrency PublicPaycheckCurrencyTotals   `json:"inFundingCurrency" api:"required"`
 	JSON              publicPaycheckDetailTotalsJSON `json:"-"`
 }
 
@@ -1066,9 +1089,11 @@ func (r publicCurrencyMoneyAmount10JSON) RawJSON() string {
 }
 
 type PublicPaycheckSummaryTotals struct {
-	ByCurrency        interface{}                     `json:"byCurrency" api:"required"`
-	InFundingCurrency interface{}                     `json:"inFundingCurrency" api:"required"`
-	JSON              publicPaycheckSummaryTotalsJSON `json:"-"`
+	ByCurrency interface{} `json:"byCurrency" api:"required"`
+	// Authoritative totals converted to the parent payroll funding currency after
+	// per-currency subtotaling and rounding.
+	InFundingCurrency PublicPaycheckSummaryCurrencyTotals `json:"inFundingCurrency" api:"required"`
+	JSON              publicPaycheckSummaryTotalsJSON     `json:"-"`
 }
 
 // publicPaycheckSummaryTotalsJSON contains the JSON metadata for the struct [PublicPaycheckSummaryTotals]
@@ -1088,7 +1113,8 @@ func (r publicPaycheckSummaryTotalsJSON) RawJSON() string {
 }
 
 type PublicPaycheckCurrencyTotals struct {
-	Currency interface{} `json:"currency" api:"required"`
+	// The currency shared by every amount in this totals object.
+	Currency PublicPayrollCurrency `json:"currency" api:"required"`
 	// Amounts the employer pays toward the worker's benefits in addition to gross pay.
 	EmployerBenefitContributions PublicCurrencyMoneyAmount12 `json:"employerBenefitContributions" api:"required"`
 	// Payroll taxes paid by the employer in addition to gross pay.
@@ -1143,8 +1169,9 @@ func (r publicPaycheckCurrencyTotalsJSON) RawJSON() string {
 
 type PublicPayrollMoneyAmount struct {
 	// minor units — cents, e.g. 2345 for $23.45
-	Amount   int64       `json:"amount" api:"required"`
-	Currency interface{} `json:"currency" api:"required"`
+	Amount int64 `json:"amount" api:"required"`
+	// The ISO 4217 currency of this amount.
+	Currency PublicPayrollCurrency `json:"currency" api:"required"`
 	// The server-formatted display string for the amount in its currency.
 	Display string                       `json:"display" api:"required"`
 	JSON    publicPayrollMoneyAmountJSON `json:"-"`
@@ -1168,10 +1195,13 @@ func (r publicPayrollMoneyAmountJSON) RawJSON() string {
 }
 
 type PublicHourlyRate struct {
-	Amount   interface{}          `json:"amount" api:"required"`
-	Currency interface{}          `json:"currency" api:"required"`
-	Per      PublicHourlyRatePer  `json:"per" api:"required"`
-	JSON     publicHourlyRateJSON `json:"-"`
+	// The exact hourly rate in major currency units. This is a decimal string because
+	// rates may carry sub-minor-unit precision.
+	Amount string `json:"amount" api:"required"`
+	// The currency of the hourly rate.
+	Currency PublicPayrollCurrency `json:"currency" api:"required"`
+	Per      PublicHourlyRatePer   `json:"per" api:"required"`
+	JSON     publicHourlyRateJSON  `json:"-"`
 }
 
 // publicHourlyRateJSON contains the JSON metadata for the struct [PublicHourlyRate]
@@ -1207,8 +1237,9 @@ func (r PublicHourlyRatePer) IsKnown() bool {
 
 type PublicPayrollMoneyAmount1 struct {
 	// minor units — cents, e.g. 2345 for $23.45
-	Amount   int64       `json:"amount" api:"required"`
-	Currency interface{} `json:"currency" api:"required"`
+	Amount int64 `json:"amount" api:"required"`
+	// The ISO 4217 currency of this amount.
+	Currency PublicPayrollCurrency `json:"currency" api:"required"`
 	// The server-formatted display string for the amount in its currency.
 	Display string                        `json:"display" api:"required"`
 	JSON    publicPayrollMoneyAmount1JSON `json:"-"`
@@ -1248,8 +1279,9 @@ func (r PublicPaycheckDeductionTaxTreatment) IsKnown() bool {
 
 type PublicPayrollMoneyAmount2 struct {
 	// minor units — cents, e.g. 2345 for $23.45
-	Amount   int64       `json:"amount" api:"required"`
-	Currency interface{} `json:"currency" api:"required"`
+	Amount int64 `json:"amount" api:"required"`
+	// The ISO 4217 currency of this amount.
+	Currency PublicPayrollCurrency `json:"currency" api:"required"`
 	// The server-formatted display string for the amount in its currency.
 	Display string                        `json:"display" api:"required"`
 	JSON    publicPayrollMoneyAmount2JSON `json:"-"`
@@ -1274,8 +1306,9 @@ func (r publicPayrollMoneyAmount2JSON) RawJSON() string {
 
 type PublicPayrollMoneyAmount3 struct {
 	// minor units — cents, e.g. 2345 for $23.45
-	Amount   int64       `json:"amount" api:"required"`
-	Currency interface{} `json:"currency" api:"required"`
+	Amount int64 `json:"amount" api:"required"`
+	// The ISO 4217 currency of this amount.
+	Currency PublicPayrollCurrency `json:"currency" api:"required"`
 	// The server-formatted display string for the amount in its currency.
 	Display string                        `json:"display" api:"required"`
 	JSON    publicPayrollMoneyAmount3JSON `json:"-"`
@@ -1300,8 +1333,9 @@ func (r publicPayrollMoneyAmount3JSON) RawJSON() string {
 
 type PublicPayrollMoneyAmount4 struct {
 	// minor units — cents, e.g. 2345 for $23.45
-	Amount   int64       `json:"amount" api:"required"`
-	Currency interface{} `json:"currency" api:"required"`
+	Amount int64 `json:"amount" api:"required"`
+	// The ISO 4217 currency of this amount.
+	Currency PublicPayrollCurrency `json:"currency" api:"required"`
 	// The server-formatted display string for the amount in its currency.
 	Display string                        `json:"display" api:"required"`
 	JSON    publicPayrollMoneyAmount4JSON `json:"-"`
@@ -1340,7 +1374,8 @@ func (r PublicTaxPayer) IsKnown() bool {
 }
 
 type PublicPaycheckSummaryCurrencyTotals struct {
-	Currency interface{} `json:"currency" api:"required"`
+	// The currency shared by every amount in this totals object.
+	Currency PublicPayrollCurrency `json:"currency" api:"required"`
 	// Calculated net pay after reimbursements, worker taxes, deductions, and benefit
 	// contributions. It excludes payment execution fees and may differ from the amount
 	// the worker ultimately receives. Null in both calculation and funding currencies
@@ -1864,8 +1899,9 @@ func (r publicPaycheckDetailYearToDateTotalsJSON) RawJSON() string {
 
 type PublicPaycheckDetailYearToDateTotalsGrossPay struct {
 	// minor units — cents, e.g. 2345 for $23.45
-	Amount   int64       `json:"amount" api:"required"`
-	Currency interface{} `json:"currency" api:"required"`
+	Amount int64 `json:"amount" api:"required"`
+	// The ISO 4217 currency of this amount.
+	Currency PublicPayrollCurrency `json:"currency" api:"required"`
 	// The server-formatted display string for the amount in its currency.
 	Display string                                           `json:"display" api:"required"`
 	JSON    publicPaycheckDetailYearToDateTotalsGrossPayJSON `json:"-"`
@@ -1890,8 +1926,9 @@ func (r publicPaycheckDetailYearToDateTotalsGrossPayJSON) RawJSON() string {
 
 type PublicPaycheckDetailYearToDateTotalsNetPay struct {
 	// minor units — cents, e.g. 2345 for $23.45
-	Amount   int64       `json:"amount" api:"required"`
-	Currency interface{} `json:"currency" api:"required"`
+	Amount int64 `json:"amount" api:"required"`
+	// The ISO 4217 currency of this amount.
+	Currency PublicPayrollCurrency `json:"currency" api:"required"`
 	// The server-formatted display string for the amount in its currency.
 	Display string                                         `json:"display" api:"required"`
 	JSON    publicPaycheckDetailYearToDateTotalsNetPayJSON `json:"-"`
@@ -1916,8 +1953,9 @@ func (r publicPaycheckDetailYearToDateTotalsNetPayJSON) RawJSON() string {
 
 type PublicPaycheckDetailYearToDateTotalsWorkerTaxes struct {
 	// minor units — cents, e.g. 2345 for $23.45
-	Amount   int64       `json:"amount" api:"required"`
-	Currency interface{} `json:"currency" api:"required"`
+	Amount int64 `json:"amount" api:"required"`
+	// The ISO 4217 currency of this amount.
+	Currency PublicPayrollCurrency `json:"currency" api:"required"`
 	// The server-formatted display string for the amount in its currency.
 	Display string                                              `json:"display" api:"required"`
 	JSON    publicPaycheckDetailYearToDateTotalsWorkerTaxesJSON `json:"-"`
@@ -1942,8 +1980,9 @@ func (r publicPaycheckDetailYearToDateTotalsWorkerTaxesJSON) RawJSON() string {
 
 type PublicPaycheckDetailYearToDateTotalsWorkerBenefitContributions struct {
 	// minor units — cents, e.g. 2345 for $23.45
-	Amount   int64       `json:"amount" api:"required"`
-	Currency interface{} `json:"currency" api:"required"`
+	Amount int64 `json:"amount" api:"required"`
+	// The ISO 4217 currency of this amount.
+	Currency PublicPayrollCurrency `json:"currency" api:"required"`
 	// The server-formatted display string for the amount in its currency.
 	Display string                                                             `json:"display" api:"required"`
 	JSON    publicPaycheckDetailYearToDateTotalsWorkerBenefitContributionsJSON `json:"-"`
@@ -1968,8 +2007,9 @@ func (r publicPaycheckDetailYearToDateTotalsWorkerBenefitContributionsJSON) RawJ
 
 type PublicPaycheckDetailYearToDateTotalsReimbursements struct {
 	// minor units — cents, e.g. 2345 for $23.45
-	Amount   int64       `json:"amount" api:"required"`
-	Currency interface{} `json:"currency" api:"required"`
+	Amount int64 `json:"amount" api:"required"`
+	// The ISO 4217 currency of this amount.
+	Currency PublicPayrollCurrency `json:"currency" api:"required"`
 	// The server-formatted display string for the amount in its currency.
 	Display string                                                 `json:"display" api:"required"`
 	JSON    publicPaycheckDetailYearToDateTotalsReimbursementsJSON `json:"-"`
@@ -1994,8 +2034,9 @@ func (r publicPaycheckDetailYearToDateTotalsReimbursementsJSON) RawJSON() string
 
 type PublicPaycheckDetailYearToDateTotalsPostTaxDeductions struct {
 	// minor units — cents, e.g. 2345 for $23.45
-	Amount   int64       `json:"amount" api:"required"`
-	Currency interface{} `json:"currency" api:"required"`
+	Amount int64 `json:"amount" api:"required"`
+	// The ISO 4217 currency of this amount.
+	Currency PublicPayrollCurrency `json:"currency" api:"required"`
 	// The server-formatted display string for the amount in its currency.
 	Display string                                                    `json:"display" api:"required"`
 	JSON    publicPaycheckDetailYearToDateTotalsPostTaxDeductionsJSON `json:"-"`
