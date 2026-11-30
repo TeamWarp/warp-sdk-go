@@ -56,8 +56,9 @@ func (r *CompanyService) List(ctx context.Context, opts ...option.RequestOption)
 
 type PublicCompany struct {
 	// The tag of the company.
-	ID              string      `json:"id" api:"required"`
-	BusinessAddress interface{} `json:"businessAddress" api:"required"`
+	ID string `json:"id" api:"required"`
+	// The business address used for local, state, and federal payroll tax filings.
+	BusinessAddress PublicCompanyAddress `json:"businessAddress" api:"required"`
 	// The company’s US business type.
 	BusinessType PublicCompanyBusinessType `json:"businessType" api:"required"`
 	// An email with a reasonably valid regex (based on RFC 5321 atext characters)
@@ -72,11 +73,12 @@ type PublicCompany struct {
 	IncorporationDate  string                          `json:"incorporationDate" api:"required,nullable"`
 	IncorporationState PublicCompanyIncorporationState `json:"incorporationState" api:"required"`
 	// The company’s legal business name.
-	LegalName      string            `json:"legalName" api:"required"`
-	MailingAddress interface{}       `json:"mailingAddress" api:"required"`
-	Phone          string            `json:"phone" api:"required"`
-	Website        string            `json:"website" api:"required"`
-	JSON           publicCompanyJSON `json:"-"`
+	LegalName string `json:"legalName" api:"required"`
+	// The company’s mailing address.
+	MailingAddress PublicCompanyAddress `json:"mailingAddress" api:"required"`
+	Phone          string               `json:"phone" api:"required"`
+	Website        string               `json:"website" api:"required"`
+	JSON           publicCompanyJSON    `json:"-"`
 }
 
 // publicCompanyJSON contains the JSON metadata for the struct [PublicCompany]

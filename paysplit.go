@@ -104,9 +104,11 @@ type PublicPercentagePaySplit struct {
 	ID          string                               `json:"id" api:"required"`
 	Allocations []PublicPaySplitPercentageAllocation `json:"allocations" api:"required"`
 	CreatedAt   time.Time                            `json:"createdAt" api:"required" format:"date-time"`
-	Status      interface{}                          `json:"status" api:"required"`
-	Type        PublicPercentagePaySplitType         `json:"type" api:"required"`
-	UpdatedAt   time.Time                            `json:"updatedAt" api:"required" format:"date-time"`
+	// Whether this is the worker’s currently active stored configuration, not a
+	// provider execution status.
+	Status    PublicPaySplitStatus         `json:"status" api:"required"`
+	Type      PublicPercentagePaySplitType `json:"type" api:"required"`
+	UpdatedAt time.Time                    `json:"updatedAt" api:"required" format:"date-time"`
 	// Basic identifying information for a worker associated with another resource.
 	Worker PublicWorkerReference        `json:"worker" api:"required"`
 	JSON   publicPercentagePaySplitJSON `json:"-"`
@@ -152,9 +154,11 @@ type PublicAmountPaySplit struct {
 	ID          string                           `json:"id" api:"required"`
 	Allocations []PublicPaySplitAmountAllocation `json:"allocations" api:"required"`
 	CreatedAt   time.Time                        `json:"createdAt" api:"required" format:"date-time"`
-	Status      interface{}                      `json:"status" api:"required"`
-	Type        PublicAmountPaySplitType         `json:"type" api:"required"`
-	UpdatedAt   time.Time                        `json:"updatedAt" api:"required" format:"date-time"`
+	// Whether this is the worker’s currently active stored configuration, not a
+	// provider execution status.
+	Status    PublicPaySplitStatus     `json:"status" api:"required"`
+	Type      PublicAmountPaySplitType `json:"type" api:"required"`
+	UpdatedAt time.Time                `json:"updatedAt" api:"required" format:"date-time"`
 	// Basic identifying information for a worker associated with another resource.
 	Worker PublicWorkerReference    `json:"worker" api:"required"`
 	JSON   publicAmountPaySplitJSON `json:"-"`
@@ -518,12 +522,14 @@ func (r PaySplitListParamsType) IsKnown() bool {
 
 type PublicPaySplit struct {
 	// The tag of the bank account pay split.
-	ID          string             `json:"id" api:"required"`
-	Allocations interface{}        `json:"allocations" api:"required"`
-	CreatedAt   time.Time          `json:"createdAt" api:"required" format:"date-time"`
-	Status      interface{}        `json:"status" api:"required"`
-	Type        PublicPaySplitType `json:"type" api:"required"`
-	UpdatedAt   time.Time          `json:"updatedAt" api:"required" format:"date-time"`
+	ID          string      `json:"id" api:"required"`
+	Allocations interface{} `json:"allocations" api:"required"`
+	CreatedAt   time.Time   `json:"createdAt" api:"required" format:"date-time"`
+	// Whether this is the worker’s currently active stored configuration, not a
+	// provider execution status.
+	Status    PublicPaySplitStatus `json:"status" api:"required"`
+	Type      PublicPaySplitType   `json:"type" api:"required"`
+	UpdatedAt time.Time            `json:"updatedAt" api:"required" format:"date-time"`
 	// Basic identifying information for a worker associated with another resource.
 	Worker PublicWorkerReference `json:"worker" api:"required"`
 	JSON   publicPaySplitJSON    `json:"-"`

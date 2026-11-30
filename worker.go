@@ -626,9 +626,10 @@ type PublicWorkerCompensation struct {
 	// The server-formatted pay rate, including its period.
 	Display string `json:"display" api:"required"`
 	// The tag of the pay rate.
-	PayRateID string                       `json:"payRateId" api:"required"`
-	Per       interface{}                  `json:"per" api:"required"`
-	JSON      publicWorkerCompensationJSON `json:"-"`
+	PayRateID string `json:"payRateId" api:"required"`
+	// The period represented by the pay rate amount.
+	Per  PublicPayRatePer             `json:"per" api:"required"`
+	JSON publicWorkerCompensationJSON `json:"-"`
 }
 
 // publicWorkerCompensationJSON contains the JSON metadata for the struct [PublicWorkerCompensation]
