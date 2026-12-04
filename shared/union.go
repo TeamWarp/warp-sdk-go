@@ -8,6 +8,10 @@ func (UnionFloat) ImplementsBenefitDeductionNewParamsCalculationPercentageBenefi
 }
 func (UnionFloat) ImplementsBenefitDeductionNewParamsCalculationPercentageBenefitInputEmployerContributionPercentageUnion() {
 }
+func (UnionFloat) ImplementsBenefitDeductionUpdateParamsCalculationPercentageBenefitInputEmployeeContributionPercentageUnion() {
+}
+func (UnionFloat) ImplementsBenefitDeductionUpdateParamsCalculationPercentageBenefitInputEmployerContributionPercentageUnion() {
+}
 func (UnionFloat) ImplementsCustomFieldArchiveOptionResponseSortOrderUnion()              {}
 func (UnionFloat) ImplementsCustomFieldGetResponseOptionsSortOrderUnion()                 {}
 func (UnionFloat) ImplementsCustomFieldNewOptionParamsSortOrderUnion()                    {}

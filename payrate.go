@@ -105,6 +105,9 @@ type PublicPayRate struct {
 	Description string `json:"description" api:"required,nullable"`
 	// The server-formatted pay rate, including its period.
 	Display string `json:"display" api:"required"`
+	// The custom earning code attached to an additional pay rate, or null when none is
+	// set.
+	EarningCode PublicPayRateEarningCode `json:"earningCode" api:"required,nullable"`
 	// The first date on which the rate no longer applies, or null when it is
 	// open-ended.
 	EffectiveEndDate string `json:"effectiveEndDate" api:"required,nullable"`
@@ -128,6 +131,7 @@ type publicPayRateJSON struct {
 	Currency           apijson.Field
 	Description        apijson.Field
 	Display            apijson.Field
+	EarningCode        apijson.Field
 	EffectiveEndDate   apijson.Field
 	EffectiveStartDate apijson.Field
 	Per                apijson.Field
@@ -297,4 +301,60 @@ func (r *PayRateListResponse) UnmarshalJSON(data []byte) (err error) {
 
 func (r payRateListResponseJSON) RawJSON() string {
 	return r.raw
+}
+
+type PublicPayRateEarningCode struct {
+	// The custom earning code id.
+	ID string `json:"id" api:"required"`
+	// The display name of the custom earning code.
+	Name string `json:"name" api:"required"`
+	// The underlying earning type that determines payroll and tax treatment.
+	Type PublicPayRateEarningCodeType `json:"type" api:"required"`
+	JSON publicPayRateEarningCodeJSON `json:"-"`
+}
+
+// publicPayRateEarningCodeJSON contains the JSON metadata for the struct [PublicPayRateEarningCode]
+type publicPayRateEarningCodeJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *PublicPayRateEarningCode) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r publicPayRateEarningCodeJSON) RawJSON() string {
+	return r.raw
+}
+
+type PublicPayRateEarningCodeType string
+
+const (
+	PublicPayRateEarningCodeTypeHourly                      PublicPayRateEarningCodeType = "hourly"
+	PublicPayRateEarningCodeTypeSalaried                    PublicPayRateEarningCodeType = "salaried"
+	PublicPayRateEarningCodeTypeOvertime                    PublicPayRateEarningCodeType = "overtime"
+	PublicPayRateEarningCodeTypeDoubleOvertime              PublicPayRateEarningCodeType = "double_overtime"
+	PublicPayRateEarningCodeTypePaidHoliday                 PublicPayRateEarningCodeType = "paid_holiday"
+	PublicPayRateEarningCodeTypePto                         PublicPayRateEarningCodeType = "pto"
+	PublicPayRateEarningCodeTypeSick                        PublicPayRateEarningCodeType = "sick"
+	PublicPayRateEarningCodeTypeCommission                  PublicPayRateEarningCodeType = "commission"
+	PublicPayRateEarningCodeTypeBonus                       PublicPayRateEarningCodeType = "bonus"
+	PublicPayRateEarningCodeTypeSeverance                   PublicPayRateEarningCodeType = "severance"
+	PublicPayRateEarningCodeTypeNonHourlyRegular            PublicPayRateEarningCodeType = "non_hourly_regular"
+	PublicPayRateEarningCodeTypeFixed                       PublicPayRateEarningCodeType = "fixed"
+	PublicPayRateEarningCodeTypeGroupTermLife               PublicPayRateEarningCodeType = "group_term_life"
+	PublicPayRateEarningCodeTypeOtherImputed                PublicPayRateEarningCodeType = "other_imputed"
+	PublicPayRateEarningCodeType2PercentShareholderBenefits PublicPayRateEarningCodeType = "2_percent_shareholder_benefits"
+	PublicPayRateEarningCodeTypePaycheckTips                PublicPayRateEarningCodeType = "paycheck_tips"
+)
+
+func (r PublicPayRateEarningCodeType) IsKnown() bool {
+	switch r {
+	case PublicPayRateEarningCodeTypeHourly, PublicPayRateEarningCodeTypeSalaried, PublicPayRateEarningCodeTypeOvertime, PublicPayRateEarningCodeTypeDoubleOvertime, PublicPayRateEarningCodeTypePaidHoliday, PublicPayRateEarningCodeTypePto, PublicPayRateEarningCodeTypeSick, PublicPayRateEarningCodeTypeCommission, PublicPayRateEarningCodeTypeBonus, PublicPayRateEarningCodeTypeSeverance, PublicPayRateEarningCodeTypeNonHourlyRegular, PublicPayRateEarningCodeTypeFixed, PublicPayRateEarningCodeTypeGroupTermLife, PublicPayRateEarningCodeTypeOtherImputed, PublicPayRateEarningCodeType2PercentShareholderBenefits, PublicPayRateEarningCodeTypePaycheckTips:
+		return true
+	}
+	return false
 }
