@@ -22,6 +22,7 @@ import (
 // the [NewPayRateService] method instead.
 type PayRateService struct {
 	Options []option.RequestOption
+	Regular *PayRateRegularService
 }
 
 // NewPayRateService generates a new service that applies the given options to each request.
@@ -30,6 +31,7 @@ type PayRateService struct {
 func NewPayRateService(opts ...option.RequestOption) (r *PayRateService) {
 	r = &PayRateService{}
 	r.Options = opts
+	r.Regular = NewPayRateRegularService(opts...)
 	return
 }
 
@@ -72,7 +74,7 @@ func (r *PayRateService) List(ctx context.Context, query PayRateListParams, opts
 //
 // Returns:
 //
-//	*PublicPayRate: A regular or additional pay rate assigned to a worker.
+//	*PublicPayRate
 //
 // Example:
 //
@@ -96,41 +98,45 @@ func (r *PayRateService) Get(ctx context.Context, id string, opts ...option.Requ
 type PublicPayRate struct {
 	// The pay rate id.
 	ID string `json:"id" api:"required"`
-	// Basic identifying information for a worker associated with another resource.
-	Worker PublicWorkerReference `json:"worker" api:"required"`
-	// Whether the rate is the worker's regular base compensation or an additional rate
-	// such as a bonus, commission, or stipend.
-	Type PublicPayRateType `json:"type" api:"required"`
-	// The period represented by the pay rate amount.
-	Per PublicPayRatePer `json:"per" api:"required"`
-	// Amount in the currency base unit, e.g. cents for USD.
+	// minor units — cents, e.g. 2345 for $23.45
 	Amount   int64                 `json:"amount" api:"required"`
 	Currency PublicPayRateCurrency `json:"currency" api:"required"`
+	// A human-readable label for the pay rate, when one is configured.
+	Description string `json:"description" api:"required,nullable"`
 	// The server-formatted pay rate, including its period.
 	Display string `json:"display" api:"required"`
-	// The first date on which the rate applies. Additional rates may have no start
-	// date.
-	EffectiveStartDate string `json:"effectiveStartDate" api:"required,nullable"`
+	// The custom earning code attached to an additional pay rate, or null when none is
+	// set.
+	EarningCode PublicPayRateEarningCode `json:"earningCode" api:"required,nullable"`
 	// The first date on which the rate no longer applies, or null when it is
 	// open-ended.
 	EffectiveEndDate string `json:"effectiveEndDate" api:"required,nullable"`
-	// A human-readable label for the pay rate, when one is configured.
-	Description string            `json:"description" api:"required,nullable"`
-	JSON        publicPayRateJSON `json:"-"`
+	// The first date on which the rate applies. Additional rates may have no start
+	// date.
+	EffectiveStartDate string `json:"effectiveStartDate" api:"required,nullable"`
+	// The period represented by the pay rate amount.
+	Per PublicPayRatePer `json:"per" api:"required"`
+	// Whether the rate is the worker's regular base compensation or an additional rate
+	// such as a bonus, commission, or stipend.
+	Type PublicPayRateType `json:"type" api:"required"`
+	// Basic identifying information for a worker associated with another resource.
+	Worker PublicWorkerReference `json:"worker" api:"required"`
+	JSON   publicPayRateJSON     `json:"-"`
 }
 
 // publicPayRateJSON contains the JSON metadata for the struct [PublicPayRate]
 type publicPayRateJSON struct {
 	ID                 apijson.Field
-	Worker             apijson.Field
-	Type               apijson.Field
-	Per                apijson.Field
 	Amount             apijson.Field
 	Currency           apijson.Field
-	Display            apijson.Field
-	EffectiveStartDate apijson.Field
-	EffectiveEndDate   apijson.Field
 	Description        apijson.Field
+	Display            apijson.Field
+	EarningCode        apijson.Field
+	EffectiveEndDate   apijson.Field
+	EffectiveStartDate apijson.Field
+	Per                apijson.Field
+	Type               apijson.Field
+	Worker             apijson.Field
 	raw                string
 	ExtraFields        map[string]apijson.Field
 }
@@ -250,8 +256,10 @@ func (r PublicPayRatePer) IsKnown() bool {
 }
 
 type PayRateListParams struct {
-	Limit    param.Field[string] `query:"limit" api:"required"`
-	AfterID  param.Field[string] `query:"afterId"`
+	Limit param.Field[string] `query:"limit" api:"required"`
+	// The tag of the pay rate.
+	AfterID param.Field[string] `query:"afterId"`
+	// The tag of the pay rate.
 	BeforeID param.Field[string] `query:"beforeId"`
 	// Only return pay rates whose effective start date is before this date.
 	EffectiveBefore param.Field[string] `query:"effectiveBefore"`
@@ -266,23 +274,23 @@ type PayRateListParams struct {
 // URLQuery serializes [PayRateListParams]'s query parameters as `url.Values`.
 func (r PayRateListParams) URLQuery() (v url.Values) {
 	return apiquery.MarshalWithSettings(r, apiquery.QuerySettings{
-		ArrayFormat:  apiquery.ArrayQueryFormatRepeat,
+		ArrayFormat:  apiquery.ArrayQueryFormatComma,
 		NestedFormat: apiquery.NestedQueryFormatBrackets,
 	})
 }
 
 type PayRateListResponse struct {
-	HasMore bool                    `json:"hasMore" api:"required"`
 	Count   int64                   `json:"count" api:"required"`
 	Data    []PublicPayRate         `json:"data" api:"required"`
+	HasMore bool                    `json:"hasMore" api:"required"`
 	JSON    payRateListResponseJSON `json:"-"`
 }
 
 // payRateListResponseJSON contains the JSON metadata for the struct [PayRateListResponse]
 type payRateListResponseJSON struct {
-	HasMore     apijson.Field
 	Count       apijson.Field
 	Data        apijson.Field
+	HasMore     apijson.Field
 	raw         string
 	ExtraFields map[string]apijson.Field
 }
@@ -293,4 +301,60 @@ func (r *PayRateListResponse) UnmarshalJSON(data []byte) (err error) {
 
 func (r payRateListResponseJSON) RawJSON() string {
 	return r.raw
+}
+
+type PublicPayRateEarningCode struct {
+	// The custom earning code id.
+	ID string `json:"id" api:"required"`
+	// The display name of the custom earning code.
+	Name string `json:"name" api:"required"`
+	// The underlying earning type that determines payroll and tax treatment.
+	Type PublicPayRateEarningCodeType `json:"type" api:"required"`
+	JSON publicPayRateEarningCodeJSON `json:"-"`
+}
+
+// publicPayRateEarningCodeJSON contains the JSON metadata for the struct [PublicPayRateEarningCode]
+type publicPayRateEarningCodeJSON struct {
+	ID          apijson.Field
+	Name        apijson.Field
+	Type        apijson.Field
+	raw         string
+	ExtraFields map[string]apijson.Field
+}
+
+func (r *PublicPayRateEarningCode) UnmarshalJSON(data []byte) (err error) {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+func (r publicPayRateEarningCodeJSON) RawJSON() string {
+	return r.raw
+}
+
+type PublicPayRateEarningCodeType string
+
+const (
+	PublicPayRateEarningCodeTypeHourly                      PublicPayRateEarningCodeType = "hourly"
+	PublicPayRateEarningCodeTypeSalaried                    PublicPayRateEarningCodeType = "salaried"
+	PublicPayRateEarningCodeTypeOvertime                    PublicPayRateEarningCodeType = "overtime"
+	PublicPayRateEarningCodeTypeDoubleOvertime              PublicPayRateEarningCodeType = "double_overtime"
+	PublicPayRateEarningCodeTypePaidHoliday                 PublicPayRateEarningCodeType = "paid_holiday"
+	PublicPayRateEarningCodeTypePto                         PublicPayRateEarningCodeType = "pto"
+	PublicPayRateEarningCodeTypeSick                        PublicPayRateEarningCodeType = "sick"
+	PublicPayRateEarningCodeTypeCommission                  PublicPayRateEarningCodeType = "commission"
+	PublicPayRateEarningCodeTypeBonus                       PublicPayRateEarningCodeType = "bonus"
+	PublicPayRateEarningCodeTypeSeverance                   PublicPayRateEarningCodeType = "severance"
+	PublicPayRateEarningCodeTypeNonHourlyRegular            PublicPayRateEarningCodeType = "non_hourly_regular"
+	PublicPayRateEarningCodeTypeFixed                       PublicPayRateEarningCodeType = "fixed"
+	PublicPayRateEarningCodeTypeGroupTermLife               PublicPayRateEarningCodeType = "group_term_life"
+	PublicPayRateEarningCodeTypeOtherImputed                PublicPayRateEarningCodeType = "other_imputed"
+	PublicPayRateEarningCodeType2PercentShareholderBenefits PublicPayRateEarningCodeType = "2_percent_shareholder_benefits"
+	PublicPayRateEarningCodeTypePaycheckTips                PublicPayRateEarningCodeType = "paycheck_tips"
+)
+
+func (r PublicPayRateEarningCodeType) IsKnown() bool {
+	switch r {
+	case PublicPayRateEarningCodeTypeHourly, PublicPayRateEarningCodeTypeSalaried, PublicPayRateEarningCodeTypeOvertime, PublicPayRateEarningCodeTypeDoubleOvertime, PublicPayRateEarningCodeTypePaidHoliday, PublicPayRateEarningCodeTypePto, PublicPayRateEarningCodeTypeSick, PublicPayRateEarningCodeTypeCommission, PublicPayRateEarningCodeTypeBonus, PublicPayRateEarningCodeTypeSeverance, PublicPayRateEarningCodeTypeNonHourlyRegular, PublicPayRateEarningCodeTypeFixed, PublicPayRateEarningCodeTypeGroupTermLife, PublicPayRateEarningCodeTypeOtherImputed, PublicPayRateEarningCodeType2PercentShareholderBenefits, PublicPayRateEarningCodeTypePaycheckTips:
+		return true
+	}
+	return false
 }
