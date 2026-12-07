@@ -93,9 +93,7 @@ func TestScalarSmokeWorkerService(t *testing.T) {
 	scalarSmokeCase(t, "workers.list:required", "list", "/v1/workers", "list: required params", func() {
 		client := scalarSmokeClient
 		{
-			worker, err := client.Workers.List(context.Background(), sdk.WorkerListParams{
-				Limit: sdk.F[string]("limit"),
-			})
+			worker, err := client.Workers.List(context.Background(), sdk.WorkerListParams{})
 			if err != nil {
 				panic(err)
 			}
@@ -107,9 +105,9 @@ func TestScalarSmokeWorkerService(t *testing.T) {
 		client := scalarSmokeClient
 		{
 			worker, err := client.Workers.List(context.Background(), sdk.WorkerListParams{
-				Limit:     sdk.F[string]("limit"),
 				AfterID:   sdk.F[string]("wrk_1234"),
 				BeforeID:  sdk.F[string]("wrk_1234"),
+				Limit:     sdk.F[string]("limit"),
 				Statuses:  sdk.F[[]sdk.WorkerListParamsStatus]([]sdk.WorkerListParamsStatus{"draft"}),
 				Types:     sdk.F[[]sdk.WorkerListParamsType]([]sdk.WorkerListParamsType{"employee"}),
 				WorkEmail: sdk.F[string]("workEmail"),

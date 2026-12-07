@@ -48,9 +48,7 @@ func NewBankAccountService(opts ...option.RequestOption) (r *BankAccountService)
 //
 // Example:
 //
-//	bankAccount, err := client.BankAccounts.List(context.Background(), sdk.BankAccountListParams{
-//		Limit: sdk.F[string]("limit"),
-//	})
+//	bankAccount, err := client.BankAccounts.List(context.Background(), sdk.BankAccountListParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -164,11 +162,11 @@ func (r PublicBankAccountStatus) IsKnown() bool {
 }
 
 type BankAccountListParams struct {
-	Limit param.Field[string] `query:"limit" api:"required"`
 	// The tag of the bank account.
 	AfterID param.Field[string] `query:"afterId"`
 	// The tag of the bank account.
 	BeforeID param.Field[string] `query:"beforeId"`
+	Limit    param.Field[string] `query:"limit"`
 	// Verification states to include as repeated parameters. Omit for all states.
 	Statuses param.Field[[]BankAccountListParamsStatus] `query:"statuses"`
 	// Worker IDs to include as repeated parameters. Omit for all workers. Unknown or

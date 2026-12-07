@@ -18,7 +18,6 @@ func TestScalarSmokePaySplitService(t *testing.T) {
 		client := scalarSmokeClient
 		{
 			paySplit, err := client.PaySplits.List(context.Background(), sdk.PaySplitListParams{
-				Limit:    sdk.F[string]("limit"),
 				Statuses: sdk.F[[]sdk.PublicPaySplitStatus]([]sdk.PublicPaySplitStatus{"active"}),
 			})
 			if err != nil {
@@ -32,10 +31,10 @@ func TestScalarSmokePaySplitService(t *testing.T) {
 		client := scalarSmokeClient
 		{
 			paySplit, err := client.PaySplits.List(context.Background(), sdk.PaySplitListParams{
-				Limit:     sdk.F[string]("limit"),
-				Statuses:  sdk.F[[]sdk.PublicPaySplitStatus]([]sdk.PublicPaySplitStatus{"active"}),
 				AfterID:   sdk.F[string]("nps_1234"),
 				BeforeID:  sdk.F[string]("nps_1234"),
+				Limit:     sdk.F[string]("limit"),
+				Statuses:  sdk.F[[]sdk.PublicPaySplitStatus]([]sdk.PublicPaySplitStatus{"active"}),
 				Types:     sdk.F[[]sdk.PaySplitListParamsType]([]sdk.PaySplitListParamsType{"percentage"}),
 				WorkerIDs: sdk.F[[]string]([]string{"wrk_1234"}),
 			})

@@ -115,10 +115,7 @@ List company health plans. Defaults to active plans. A plan whose effectiveEndDa
 | Response | [`BenefitHealthPlanListResponse`](./benefithealthplan.go) |
 
 ```go
-healthPlan, err := client.Benefits.HealthPlans.List(context.Background(), sdk.BenefitHealthPlanListParams{
-	Limit:    sdk.F[string]("limit"),
-	Statuses: sdk.F[[]sdk.PublicHealthPlanStatus]([]sdk.PublicHealthPlanStatus{"active"}),
-})
+healthPlan, err := client.Benefits.HealthPlans.List(context.Background(), sdk.BenefitHealthPlanListParams{})
 if err != nil {
 	panic(err)
 }
@@ -157,10 +154,7 @@ List company retirement plans. Defaults to active plans. A plan whose effectiveE
 | Response | [`BenefitRetirementPlanListResponse`](./benefitretirementplan.go) |
 
 ```go
-retirementPlan, err := client.Benefits.RetirementPlans.List(context.Background(), sdk.BenefitRetirementPlanListParams{
-	Limit:    sdk.F[string]("limit"),
-	Statuses: sdk.F[[]sdk.PublicRetirementPlanStatus]([]sdk.PublicRetirementPlanStatus{"active"}),
-})
+retirementPlan, err := client.Benefits.RetirementPlans.List(context.Background(), sdk.BenefitRetirementPlanListParams{})
 if err != nil {
 	panic(err)
 }
@@ -175,7 +169,7 @@ Create a retirement plan for a company on the manual or PayKonnect retirement ch
 | Direction | Type |
 | --- | --- |
 | Request | [`BenefitRetirementPlanNewParams`](./benefitretirementplan.go) |
-| Response | [`PublicRetirementPlan1`](./benefitretirementplan.go) |
+| Response | [`PublicRetirementPlan`](./benefitretirementplan.go) |
 
 ```go
 retirementPlan, err := client.Benefits.RetirementPlans.New(context.Background(), sdk.BenefitRetirementPlanNewParams{
@@ -239,10 +233,7 @@ List current payroll benefit deductions. Defaults to active deductions. A deduct
 | Response | [`BenefitDeductionListResponse`](./benefitdeduction.go) |
 
 ```go
-deduction, err := client.Benefits.Deductions.List(context.Background(), sdk.BenefitDeductionListParams{
-	Limit:    sdk.F[string]("limit"),
-	Statuses: sdk.F[[]sdk.PublicBenefitDeductionStatus]([]sdk.PublicBenefitDeductionStatus{"active"}),
-})
+deduction, err := client.Benefits.Deductions.List(context.Background(), sdk.BenefitDeductionListParams{})
 if err != nil {
 	panic(err)
 }
@@ -257,7 +248,7 @@ Create a benefit deduction for a worker.
 | Direction | Type |
 | --- | --- |
 | Request | [`BenefitDeductionNewParams`](./benefitdeduction.go) |
-| Response | [`PublicBenefitDeduction1`](./benefitdeduction.go) |
+| Response | [`PublicBenefitDeduction`](./benefitdeduction.go) |
 
 ```go
 deduction, err := client.Benefits.Deductions.New(context.Background(), sdk.BenefitDeductionNewParams{
@@ -574,9 +565,7 @@ List all departments for your company.
 | Response | [`DepartmentListResponse`](./department.go) |
 
 ```go
-department, err := client.Departments.List(context.Background(), sdk.DepartmentListParams{
-	Limit: sdk.F[string]("limit"),
-})
+department, err := client.Departments.List(context.Background(), sdk.DepartmentListParams{})
 if err != nil {
 	panic(err)
 }
@@ -636,9 +625,7 @@ List current and retained company I-9 verifications in all workflow states, newe
 | Response | [`I9VerificationListResponse`](./i9verification.go) |
 
 ```go
-i9Verification, err := client.I9Verifications.List(context.Background(), sdk.I9VerificationListParams{
-	Limit: sdk.F[string]("limit"),
-})
+i9Verification, err := client.I9Verifications.List(context.Background(), sdk.I9VerificationListParams{})
 if err != nil {
 	panic(err)
 }
@@ -677,9 +664,7 @@ List stored worker bank accounts, newest first. Requires workers banking and pro
 | Response | [`BankAccountListResponse`](./bankaccount.go) |
 
 ```go
-bankAccount, err := client.BankAccounts.List(context.Background(), sdk.BankAccountListParams{
-	Limit: sdk.F[string]("limit"),
-})
+bankAccount, err := client.BankAccounts.List(context.Background(), sdk.BankAccountListParams{})
 if err != nil {
 	panic(err)
 }
@@ -739,9 +724,7 @@ List the candidate offers for your company.
 | Response | [`OfferListResponse`](./offer.go) |
 
 ```go
-offer, err := client.Offers.List(context.Background(), sdk.OfferListParams{
-	Limit: sdk.F[string]("limit"),
-})
+offer, err := client.Offers.List(context.Background(), sdk.OfferListParams{})
 if err != nil {
 	panic(err)
 }
@@ -854,9 +837,7 @@ List pay rates visible to the API key. Results may be filtered by worker, effect
 | Response | [`PayRateListResponse`](./payrate.go) |
 
 ```go
-payRate, err := client.PayRates.List(context.Background(), sdk.PayRateListParams{
-	Limit: sdk.F[string]("limit"),
-})
+payRate, err := client.PayRates.List(context.Background(), sdk.PayRateListParams{})
 if err != nil {
 	panic(err)
 }
@@ -941,7 +922,6 @@ List stored pay-split configurations, newest first. Defaults to active. Requires
 
 ```go
 paySplit, err := client.PaySplits.List(context.Background(), sdk.PaySplitListParams{
-	Limit:    sdk.F[string]("limit"),
 	Statuses: sdk.F[[]sdk.PublicPaySplitStatus]([]sdk.PublicPaySplitStatus{"active"}),
 })
 if err != nil {
@@ -982,9 +962,7 @@ List payroll summaries newest first with stable cursor ordering. Every amount in
 | Response | [`PublicPayrollList`](./payroll.go) |
 
 ```go
-payroll, err := client.Payroll.List(context.Background(), sdk.PayrollListParams{
-	Limit: sdk.F[string]("limit"),
-})
+payroll, err := client.Payroll.List(context.Background(), sdk.PayrollListParams{})
 if err != nil {
 	panic(err)
 }
@@ -1019,9 +997,7 @@ List per-worker paycheck summaries newest first with stable cursor ordering. By 
 | Response | [`PublicPaycheckList`](./payroll.go) |
 
 ```go
-payroll, err := client.Payroll.ListPaychecks(context.Background(), sdk.PayrollListPaychecksParams{
-	Limit: sdk.F[string]("limit"),
-})
+payroll, err := client.Payroll.ListPaychecks(context.Background(), sdk.PayrollListPaychecksParams{})
 if err != nil {
 	panic(err)
 }
@@ -1060,9 +1036,7 @@ Time off assignments are mappings between workers and time off policies. Useful 
 | Response | [`TimeOffListAssignmentsResponse`](./timeoff.go) |
 
 ```go
-timeOff, err := client.TimeOff.ListAssignments(context.Background(), sdk.TimeOffListAssignmentsParams{
-	Limit: sdk.F[string]("limit"),
-})
+timeOff, err := client.TimeOff.ListAssignments(context.Background(), sdk.TimeOffListAssignmentsParams{})
 if err != nil {
 	panic(err)
 }
@@ -1080,9 +1054,7 @@ Get worker remaining time-off balances.
 | Response | [`TimeOffListBalancesResponse`](./timeoff.go) |
 
 ```go
-timeOff, err := client.TimeOff.ListBalances(context.Background(), sdk.TimeOffListBalancesParams{
-	Limit: sdk.F[string]("limit"),
-})
+timeOff, err := client.TimeOff.ListBalances(context.Background(), sdk.TimeOffListBalancesParams{})
 if err != nil {
 	panic(err)
 }
@@ -1100,9 +1072,7 @@ Get the time off requests that workers in your company have made.
 | Response | [`TimeOffListRequestsResponse`](./timeoff.go) |
 
 ```go
-timeOff, err := client.TimeOff.ListRequests(context.Background(), sdk.TimeOffListRequestsParams{
-	Limit: sdk.F[string]("limit"),
-})
+timeOff, err := client.TimeOff.ListRequests(context.Background(), sdk.TimeOffListRequestsParams{})
 if err != nil {
 	panic(err)
 }
@@ -1124,9 +1094,7 @@ Get the time off policies for your company
 | Response | [`TimeOffPolicyListResponse`](./timeoffpolicy.go) |
 
 ```go
-policy, err := client.TimeOff.Policies.List(context.Background(), sdk.TimeOffPolicyListParams{
-	Limit: sdk.F[string]("limit"),
-})
+policy, err := client.TimeOff.Policies.List(context.Background(), sdk.TimeOffPolicyListParams{})
 if err != nil {
 	panic(err)
 }
@@ -1231,9 +1199,7 @@ List all workers. Workers include anyone employed by the company, whether US or 
 | Response | [`WorkerListResponse`](./worker.go) |
 
 ```go
-worker, err := client.Workers.List(context.Background(), sdk.WorkerListParams{
-	Limit: sdk.F[string]("limit"),
-})
+worker, err := client.Workers.List(context.Background(), sdk.WorkerListParams{})
 if err != nil {
 	panic(err)
 }
@@ -1334,9 +1300,7 @@ List all workplaces for your company.
 | Response | [`WorkplaceListResponse`](./workplace.go) |
 
 ```go
-workplace, err := client.Workplaces.List(context.Background(), sdk.WorkplaceListParams{
-	Limit: sdk.F[string]("limit"),
-})
+workplace, err := client.Workplaces.List(context.Background(), sdk.WorkplaceListParams{})
 if err != nil {
 	panic(err)
 }

@@ -173,9 +173,7 @@ func (r *WorkerService) RevealSsn(ctx context.Context, body WorkerRevealSsnParam
 //
 // Example:
 //
-//	worker, err := client.Workers.List(context.Background(), sdk.WorkerListParams{
-//		Limit: sdk.F[string]("limit"),
-//	})
+//	worker, err := client.Workers.List(context.Background(), sdk.WorkerListParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -1464,11 +1462,11 @@ func (r WorkerRevealSsnParams) MarshalJSON() (data []byte, err error) {
 }
 
 type WorkerListParams struct {
-	Limit param.Field[string] `query:"limit" api:"required"`
 	// The id of the worker.
 	AfterID param.Field[string] `query:"afterId"`
 	// The id of the worker.
 	BeforeID  param.Field[string]                   `query:"beforeId"`
+	Limit     param.Field[string]                   `query:"limit"`
 	Statuses  param.Field[[]WorkerListParamsStatus] `query:"statuses"`
 	Types     param.Field[[]WorkerListParamsType]   `query:"types"`
 	WorkEmail param.Field[string]                   `query:"workEmail"`

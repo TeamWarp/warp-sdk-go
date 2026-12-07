@@ -48,9 +48,7 @@ func NewI9VerificationService(opts ...option.RequestOption) (r *I9VerificationSe
 //
 // Example:
 //
-//	i9Verification, err := client.I9Verifications.List(context.Background(), sdk.I9VerificationListParams{
-//		Limit: sdk.F[string]("limit"),
-//	})
+//	i9Verification, err := client.I9Verifications.List(context.Background(), sdk.I9VerificationListParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -146,11 +144,11 @@ func (r PublicI9VerificationStatus) IsKnown() bool {
 }
 
 type I9VerificationListParams struct {
-	Limit param.Field[string] `query:"limit" api:"required"`
 	// The tag of the i9 verification.
 	AfterID param.Field[string] `query:"afterId"`
 	// The tag of the i9 verification.
 	BeforeID param.Field[string] `query:"beforeId"`
+	Limit    param.Field[string] `query:"limit"`
 	// Statuses to include, supplied as repeated parameters. Omit for all workflow
 	// states.
 	Statuses param.Field[[]I9VerificationListParamsStatus] `query:"statuses"`

@@ -49,9 +49,7 @@ func NewPayRateService(opts ...option.RequestOption) (r *PayRateService) {
 //
 // Example:
 //
-//	payRate, err := client.PayRates.List(context.Background(), sdk.PayRateListParams{
-//		Limit: sdk.F[string]("limit"),
-//	})
+//	payRate, err := client.PayRates.List(context.Background(), sdk.PayRateListParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -256,7 +254,6 @@ func (r PublicPayRatePer) IsKnown() bool {
 }
 
 type PayRateListParams struct {
-	Limit param.Field[string] `query:"limit" api:"required"`
 	// The tag of the pay rate.
 	AfterID param.Field[string] `query:"afterId"`
 	// The tag of the pay rate.
@@ -265,6 +262,7 @@ type PayRateListParams struct {
 	EffectiveBefore param.Field[string] `query:"effectiveBefore"`
 	// Only return pay rates whose effective start date is on or after this date.
 	EffectiveOnOrAfter param.Field[string] `query:"effectiveOnOrAfter"`
+	Limit              param.Field[string] `query:"limit"`
 	// Only return regular or additional pay rates of this type.
 	Type param.Field[PublicPayRateType] `query:"type"`
 	// Only return pay rates assigned to this worker.

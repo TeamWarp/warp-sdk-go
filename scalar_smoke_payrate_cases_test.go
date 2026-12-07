@@ -17,9 +17,7 @@ func TestScalarSmokePayRateService(t *testing.T) {
 	scalarSmokeCase(t, "payRates.list:required", "list", "/v1/pay_rates", "list: required params", func() {
 		client := scalarSmokeClient
 		{
-			payRate, err := client.PayRates.List(context.Background(), sdk.PayRateListParams{
-				Limit: sdk.F[string]("limit"),
-			})
+			payRate, err := client.PayRates.List(context.Background(), sdk.PayRateListParams{})
 			if err != nil {
 				panic(err)
 			}
@@ -31,12 +29,12 @@ func TestScalarSmokePayRateService(t *testing.T) {
 		client := scalarSmokeClient
 		{
 			payRate, err := client.PayRates.List(context.Background(), sdk.PayRateListParams{
-				Limit:              sdk.F[string]("limit"),
 				AfterID:            sdk.F[string]("pyr_1234"),
 				BeforeID:           sdk.F[string]("pyr_1234"),
 				EffectiveBefore:    sdk.F[string]("effectiveBefore"),
 				EffectiveOnOrAfter: sdk.F[string]("effectiveOnOrAfter"),
-				Type:               sdk.F[sdk.PublicPayRateType](sdk.PublicPayRateType("regular")),
+				Limit:              sdk.F[string]("limit"),
+				Type:               sdk.F[sdk.PublicPayRateType]("regular"),
 				WorkerID:           sdk.F[string]("wrk_1234"),
 			})
 			if err != nil {

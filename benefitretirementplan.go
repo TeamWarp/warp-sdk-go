@@ -47,10 +47,7 @@ func NewBenefitRetirementPlanService(opts ...option.RequestOption) (r *BenefitRe
 //
 // Example:
 //
-//	retirementPlan, err := client.Benefits.RetirementPlans.List(context.Background(), sdk.BenefitRetirementPlanListParams{
-//		Limit:    sdk.F[string]("limit"),
-//		Statuses: sdk.F[[]sdk.PublicRetirementPlanStatus]([]sdk.PublicRetirementPlanStatus{"active"}),
-//	})
+//	retirementPlan, err := client.Benefits.RetirementPlans.List(context.Background(), sdk.BenefitRetirementPlanListParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -73,7 +70,7 @@ func (r *BenefitRetirementPlanService) List(ctx context.Context, query BenefitRe
 //
 // Returns:
 //
-//	*PublicRetirementPlan1
+//	*PublicRetirementPlan
 //
 // Example:
 //
@@ -87,7 +84,7 @@ func (r *BenefitRetirementPlanService) List(ctx context.Context, query BenefitRe
 //	}
 //
 //	fmt.Println(retirementPlan)
-func (r *BenefitRetirementPlanService) New(ctx context.Context, body BenefitRetirementPlanNewParams, opts ...option.RequestOption) (res *PublicRetirementPlan1, err error) {
+func (r *BenefitRetirementPlanService) New(ctx context.Context, body BenefitRetirementPlanNewParams, opts ...option.RequestOption) (res *PublicRetirementPlan, err error) {
 	opts = slices.Concat(r.Options, opts)
 	path := "v1/benefits/retirement_plans"
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
@@ -220,69 +217,6 @@ func (r PublicRetirementPlanType) IsKnown() bool {
 	return false
 }
 
-type PublicRetirementPlan1 struct {
-	// The tag of a company retirement plan.
-	ID                 string `json:"id" api:"required"`
-	CreatedAt          string `json:"createdAt" api:"required"`
-	EffectiveEndDate   string `json:"effectiveEndDate" api:"required,nullable"`
-	EffectiveStartDate string `json:"effectiveStartDate" api:"required"`
-	// The company-facing plan name.
-	Name string `json:"name" api:"required"`
-	// The system administering the plan. Manual plans are administered by the company
-	// outside a connected provider. PayKonnect plans are kept in sync by PayKonnect.
-	Provider PublicRetirementPlanProvider `json:"provider" api:"required"`
-	// The public lifecycle status of a retirement plan.
-	Status PublicRetirementPlanStatus `json:"status" api:"required"`
-	// The retirement plan type.
-	Type      PublicRetirementPlan1Type `json:"type" api:"required"`
-	UpdatedAt string                    `json:"updatedAt" api:"required"`
-	JSON      publicRetirementPlan1JSON `json:"-"`
-}
-
-// publicRetirementPlan1JSON contains the JSON metadata for the struct [PublicRetirementPlan1]
-type publicRetirementPlan1JSON struct {
-	ID                 apijson.Field
-	CreatedAt          apijson.Field
-	EffectiveEndDate   apijson.Field
-	EffectiveStartDate apijson.Field
-	Name               apijson.Field
-	Provider           apijson.Field
-	Status             apijson.Field
-	Type               apijson.Field
-	UpdatedAt          apijson.Field
-	raw                string
-	ExtraFields        map[string]apijson.Field
-}
-
-func (r *PublicRetirementPlan1) UnmarshalJSON(data []byte) (err error) {
-	return apijson.UnmarshalRoot(data, r)
-}
-
-func (r publicRetirementPlan1JSON) RawJSON() string {
-	return r.raw
-}
-
-type PublicRetirementPlan1Type string
-
-const (
-	PublicRetirementPlan1Type401k          PublicRetirementPlan1Type = "401k"
-	PublicRetirementPlan1TypeRoth401k      PublicRetirementPlan1Type = "roth_401k"
-	PublicRetirementPlan1Type403b          PublicRetirementPlan1Type = "403b"
-	PublicRetirementPlan1TypeRoth403b      PublicRetirementPlan1Type = "roth_403b"
-	PublicRetirementPlan1Type457           PublicRetirementPlan1Type = "457"
-	PublicRetirementPlan1TypeRoth457       PublicRetirementPlan1Type = "roth_457"
-	PublicRetirementPlan1TypeSimpleIra     PublicRetirementPlan1Type = "simple_ira"
-	PublicRetirementPlan1TypeRothSimpleIra PublicRetirementPlan1Type = "roth_simple_ira"
-)
-
-func (r PublicRetirementPlan1Type) IsKnown() bool {
-	switch r {
-	case PublicRetirementPlan1Type401k, PublicRetirementPlan1TypeRoth401k, PublicRetirementPlan1Type403b, PublicRetirementPlan1TypeRoth403b, PublicRetirementPlan1Type457, PublicRetirementPlan1TypeRoth457, PublicRetirementPlan1TypeSimpleIra, PublicRetirementPlan1TypeRothSimpleIra:
-		return true
-	}
-	return false
-}
-
 type PublicRetirementPlanProvider string
 
 const (
@@ -316,12 +250,12 @@ func (r PublicRetirementPlanStatus) IsKnown() bool {
 }
 
 type BenefitRetirementPlanListParams struct {
-	Limit    param.Field[string]                       `query:"limit" api:"required"`
-	Statuses param.Field[[]PublicRetirementPlanStatus] `query:"statuses" api:"required"`
 	// The tag of a company retirement plan.
 	AfterID param.Field[string] `query:"afterId"`
 	// The tag of a company retirement plan.
 	BeforeID param.Field[string]                                `query:"beforeId"`
+	Limit    param.Field[string]                                `query:"limit"`
+	Statuses param.Field[[]PublicRetirementPlanStatus]          `query:"statuses"`
 	Types    param.Field[[]BenefitRetirementPlanListParamsType] `query:"types"`
 }
 

@@ -17,9 +17,7 @@ func TestScalarSmokePayrollService(t *testing.T) {
 	scalarSmokeCase(t, "payroll.list:required", "list", "/v1/payrolls", "list: required params", func() {
 		client := scalarSmokeClient
 		{
-			payroll, err := client.Payroll.List(context.Background(), sdk.PayrollListParams{
-				Limit: sdk.F[string]("limit"),
-			})
+			payroll, err := client.Payroll.List(context.Background(), sdk.PayrollListParams{})
 			if err != nil {
 				panic(err)
 			}
@@ -31,9 +29,9 @@ func TestScalarSmokePayrollService(t *testing.T) {
 		client := scalarSmokeClient
 		{
 			payroll, err := client.Payroll.List(context.Background(), sdk.PayrollListParams{
-				Limit:                 sdk.F[string]("limit"),
 				AfterID:               sdk.F[string]("pay_1234"),
 				BeforeID:              sdk.F[string]("pay_1234"),
+				Limit:                 sdk.F[string]("limit"),
 				PayFrequencies:        sdk.F[[]sdk.PublicPayFrequency]([]sdk.PublicPayFrequency{"semimonthly"}),
 				PayPeriodEndBefore:    sdk.F[string]("payPeriodEndBefore"),
 				PayPeriodEndOnOrAfter: sdk.F[string]("payPeriodEndOnOrAfter"),
@@ -64,9 +62,7 @@ func TestScalarSmokePayrollService(t *testing.T) {
 	scalarSmokeCase(t, "payroll.listPaychecks:required", "listPaychecks", "/v1/paychecks", "listPaychecks: required params", func() {
 		client := scalarSmokeClient
 		{
-			payroll, err := client.Payroll.ListPaychecks(context.Background(), sdk.PayrollListPaychecksParams{
-				Limit: sdk.F[string]("limit"),
-			})
+			payroll, err := client.Payroll.ListPaychecks(context.Background(), sdk.PayrollListPaychecksParams{})
 			if err != nil {
 				panic(err)
 			}
@@ -78,10 +74,10 @@ func TestScalarSmokePayrollService(t *testing.T) {
 		client := scalarSmokeClient
 		{
 			payroll, err := client.Payroll.ListPaychecks(context.Background(), sdk.PayrollListPaychecksParams{
-				Limit:                  sdk.F[string]("limit"),
 				AfterID:                sdk.F[string]("pyc_1234"),
 				BeforeID:               sdk.F[string]("pyc_1234"),
 				CompensationCurrencies: sdk.F[[]sdk.PublicPayrollCurrency]([]sdk.PublicPayrollCurrency{"USD"}),
+				Limit:                  sdk.F[string]("limit"),
 				PayFrequencies:         sdk.F[[]sdk.PublicPayFrequency]([]sdk.PublicPayFrequency{"semimonthly"}),
 				PaydayBefore:           sdk.F[string]("paydayBefore"),
 				PaydayOnOrAfter:        sdk.F[string]("paydayOnOrAfter"),

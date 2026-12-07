@@ -17,10 +17,7 @@ func TestScalarSmokeBenefitRetirementPlanService(t *testing.T) {
 	scalarSmokeCase(t, "benefits.retirementPlans.list:required", "list", "/v1/benefits/retirement_plans", "list: required params", func() {
 		client := scalarSmokeClient
 		{
-			retirementPlan, err := client.Benefits.RetirementPlans.List(context.Background(), sdk.BenefitRetirementPlanListParams{
-				Limit:    sdk.F[string]("limit"),
-				Statuses: sdk.F[[]sdk.PublicRetirementPlanStatus]([]sdk.PublicRetirementPlanStatus{"active"}),
-			})
+			retirementPlan, err := client.Benefits.RetirementPlans.List(context.Background(), sdk.BenefitRetirementPlanListParams{})
 			if err != nil {
 				panic(err)
 			}
@@ -32,10 +29,10 @@ func TestScalarSmokeBenefitRetirementPlanService(t *testing.T) {
 		client := scalarSmokeClient
 		{
 			retirementPlan, err := client.Benefits.RetirementPlans.List(context.Background(), sdk.BenefitRetirementPlanListParams{
-				Limit:    sdk.F[string]("limit"),
-				Statuses: sdk.F[[]sdk.PublicRetirementPlanStatus]([]sdk.PublicRetirementPlanStatus{"active"}),
 				AfterID:  sdk.F[string]("crpl_1234"),
 				BeforeID: sdk.F[string]("crpl_1234"),
+				Limit:    sdk.F[string]("limit"),
+				Statuses: sdk.F[[]sdk.PublicRetirementPlanStatus]([]sdk.PublicRetirementPlanStatus{"active"}),
 				Types:    sdk.F[[]sdk.BenefitRetirementPlanListParamsType]([]sdk.BenefitRetirementPlanListParamsType{"401k"}),
 			})
 			if err != nil {

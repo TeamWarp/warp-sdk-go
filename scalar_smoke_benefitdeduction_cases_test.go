@@ -17,10 +17,7 @@ func TestScalarSmokeBenefitDeductionService(t *testing.T) {
 	scalarSmokeCase(t, "benefits.deductions.list:required", "list", "/v1/benefits/deductions", "list: required params", func() {
 		client := scalarSmokeClient
 		{
-			deduction, err := client.Benefits.Deductions.List(context.Background(), sdk.BenefitDeductionListParams{
-				Limit:    sdk.F[string]("limit"),
-				Statuses: sdk.F[[]sdk.PublicBenefitDeductionStatus]([]sdk.PublicBenefitDeductionStatus{"active"}),
-			})
+			deduction, err := client.Benefits.Deductions.List(context.Background(), sdk.BenefitDeductionListParams{})
 			if err != nil {
 				panic(err)
 			}
@@ -32,13 +29,13 @@ func TestScalarSmokeBenefitDeductionService(t *testing.T) {
 		client := scalarSmokeClient
 		{
 			deduction, err := client.Benefits.Deductions.List(context.Background(), sdk.BenefitDeductionListParams{
-				Limit:             sdk.F[string]("limit"),
-				Statuses:          sdk.F[[]sdk.PublicBenefitDeductionStatus]([]sdk.PublicBenefitDeductionStatus{"active"}),
 				AfterID:           sdk.F[string]("pbdg_1234"),
 				BeforeID:          sdk.F[string]("pbdg_1234"),
 				Categories:        sdk.F[[]sdk.PublicBenefitDeductionCategory]([]sdk.PublicBenefitDeductionCategory{"health"}),
 				HealthPlanIDs:     sdk.F[[]string]([]string{"chpl_1234"}),
+				Limit:             sdk.F[string]("limit"),
 				RetirementPlanIDs: sdk.F[[]string]([]string{"crpl_1234"}),
+				Statuses:          sdk.F[[]sdk.PublicBenefitDeductionStatus]([]sdk.PublicBenefitDeductionStatus{"active"}),
 				Types:             sdk.F[[]sdk.BenefitDeductionListParamsType]([]sdk.BenefitDeductionListParamsType{"medical"}),
 				WorkerIDs:         sdk.F[[]string]([]string{"wrk_1234"}),
 			})

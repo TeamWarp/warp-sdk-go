@@ -51,9 +51,7 @@ func NewTimeOffService(opts ...option.RequestOption) (r *TimeOffService) {
 //
 // Example:
 //
-//	timeOff, err := client.TimeOff.ListAssignments(context.Background(), sdk.TimeOffListAssignmentsParams{
-//		Limit: sdk.F[string]("limit"),
-//	})
+//	timeOff, err := client.TimeOff.ListAssignments(context.Background(), sdk.TimeOffListAssignmentsParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -80,9 +78,7 @@ func (r *TimeOffService) ListAssignments(ctx context.Context, query TimeOffListA
 //
 // Example:
 //
-//	timeOff, err := client.TimeOff.ListBalances(context.Background(), sdk.TimeOffListBalancesParams{
-//		Limit: sdk.F[string]("limit"),
-//	})
+//	timeOff, err := client.TimeOff.ListBalances(context.Background(), sdk.TimeOffListBalancesParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -109,9 +105,7 @@ func (r *TimeOffService) ListBalances(ctx context.Context, query TimeOffListBala
 //
 // Example:
 //
-//	timeOff, err := client.TimeOff.ListRequests(context.Background(), sdk.TimeOffListRequestsParams{
-//		Limit: sdk.F[string]("limit"),
-//	})
+//	timeOff, err := client.TimeOff.ListRequests(context.Background(), sdk.TimeOffListRequestsParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -125,11 +119,11 @@ func (r *TimeOffService) ListRequests(ctx context.Context, query TimeOffListRequ
 }
 
 type TimeOffListAssignmentsParams struct {
-	Limit param.Field[string] `query:"limit" api:"required"`
 	// The external-facing id of the worker assignment.
 	AfterID param.Field[string] `query:"afterId"`
 	// The external-facing id of the worker assignment.
 	BeforeID  param.Field[string]   `query:"beforeId"`
+	Limit     param.Field[string]   `query:"limit"`
 	PolicyIDs param.Field[[]string] `query:"policyIds"`
 	WorkerIDs param.Field[[]string] `query:"workerIds"`
 }
@@ -143,12 +137,12 @@ func (r TimeOffListAssignmentsParams) URLQuery() (v url.Values) {
 }
 
 type TimeOffListBalancesParams struct {
-	Limit param.Field[string] `query:"limit" api:"required"`
 	// The external-facing id of the worker assignment.
 	AfterID param.Field[string] `query:"afterId"`
 	// The external-facing id of the worker assignment.
 	BeforeID  param.Field[string]   `query:"beforeId"`
 	EndDate   param.Field[string]   `query:"endDate"`
+	Limit     param.Field[string]   `query:"limit"`
 	PolicyIDs param.Field[[]string] `query:"policyIds"`
 	StartDate param.Field[string]   `query:"startDate"`
 	WorkerIDs param.Field[[]string] `query:"workerIds"`
@@ -163,11 +157,11 @@ func (r TimeOffListBalancesParams) URLQuery() (v url.Values) {
 }
 
 type TimeOffListRequestsParams struct {
-	Limit           param.Field[string]                            `query:"limit" api:"required"`
 	AfterID         param.Field[string]                            `query:"afterId"`
 	BeforeID        param.Field[string]                            `query:"beforeId"`
 	EndsBefore      param.Field[string]                            `query:"endsBefore"`
 	EndsOnOrAfter   param.Field[string]                            `query:"endsOnOrAfter"`
+	Limit           param.Field[string]                            `query:"limit"`
 	PolicyIDs       param.Field[[]string]                          `query:"policyIds"`
 	StartsBefore    param.Field[string]                            `query:"startsBefore"`
 	StartsOnOrAfter param.Field[string]                            `query:"startsOnOrAfter"`

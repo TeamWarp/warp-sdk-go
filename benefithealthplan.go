@@ -47,10 +47,7 @@ func NewBenefitHealthPlanService(opts ...option.RequestOption) (r *BenefitHealth
 //
 // Example:
 //
-//	healthPlan, err := client.Benefits.HealthPlans.List(context.Background(), sdk.BenefitHealthPlanListParams{
-//		Limit:    sdk.F[string]("limit"),
-//		Statuses: sdk.F[[]sdk.PublicHealthPlanStatus]([]sdk.PublicHealthPlanStatus{"active"}),
-//	})
+//	healthPlan, err := client.Benefits.HealthPlans.List(context.Background(), sdk.BenefitHealthPlanListParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -224,13 +221,13 @@ func (r PublicHealthPlanStatus) IsKnown() bool {
 }
 
 type BenefitHealthPlanListParams struct {
-	Limit    param.Field[string]                   `query:"limit" api:"required"`
-	Statuses param.Field[[]PublicHealthPlanStatus] `query:"statuses" api:"required"`
 	// The tag of a company health plan.
 	AfterID param.Field[string] `query:"afterId"`
 	// The tag of a company health plan.
 	BeforeID   param.Field[string]                            `query:"beforeId"`
 	CarrierIDs param.Field[[]string]                          `query:"carrierIds"`
+	Limit      param.Field[string]                            `query:"limit"`
+	Statuses   param.Field[[]PublicHealthPlanStatus]          `query:"statuses"`
 	Types      param.Field[[]BenefitHealthPlanListParamsType] `query:"types"`
 }
 
