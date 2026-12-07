@@ -17,10 +17,7 @@ func TestScalarSmokeBenefitHealthPlanService(t *testing.T) {
 	scalarSmokeCase(t, "benefits.healthPlans.list:required", "list", "/v1/benefits/health_plans", "list: required params", func() {
 		client := scalarSmokeClient
 		{
-			healthPlan, err := client.Benefits.HealthPlans.List(context.Background(), sdk.BenefitHealthPlanListParams{
-				Limit:    sdk.F[string]("limit"),
-				Statuses: sdk.F[[]sdk.PublicHealthPlanStatus]([]sdk.PublicHealthPlanStatus{"active"}),
-			})
+			healthPlan, err := client.Benefits.HealthPlans.List(context.Background(), sdk.BenefitHealthPlanListParams{})
 			if err != nil {
 				panic(err)
 			}
@@ -32,11 +29,11 @@ func TestScalarSmokeBenefitHealthPlanService(t *testing.T) {
 		client := scalarSmokeClient
 		{
 			healthPlan, err := client.Benefits.HealthPlans.List(context.Background(), sdk.BenefitHealthPlanListParams{
-				Limit:      sdk.F[string]("limit"),
-				Statuses:   sdk.F[[]sdk.PublicHealthPlanStatus]([]sdk.PublicHealthPlanStatus{"active"}),
 				AfterID:    sdk.F[string]("chpl_1234"),
 				BeforeID:   sdk.F[string]("chpl_1234"),
 				CarrierIDs: sdk.F[[]string]([]string{"car_1234"}),
+				Limit:      sdk.F[string]("limit"),
+				Statuses:   sdk.F[[]sdk.PublicHealthPlanStatus]([]sdk.PublicHealthPlanStatus{"active"}),
 				Types:      sdk.F[[]sdk.BenefitHealthPlanListParamsType]([]sdk.BenefitHealthPlanListParamsType{"medical"}),
 			})
 			if err != nil {

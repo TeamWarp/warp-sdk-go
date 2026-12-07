@@ -17,9 +17,7 @@ func TestScalarSmokeOfferService(t *testing.T) {
 	scalarSmokeCase(t, "offers.list:required", "list", "/v1/offers", "list: required params", func() {
 		client := scalarSmokeClient
 		{
-			offer, err := client.Offers.List(context.Background(), sdk.OfferListParams{
-				Limit: sdk.F[string]("limit"),
-			})
+			offer, err := client.Offers.List(context.Background(), sdk.OfferListParams{})
 			if err != nil {
 				panic(err)
 			}
@@ -31,10 +29,10 @@ func TestScalarSmokeOfferService(t *testing.T) {
 		client := scalarSmokeClient
 		{
 			offer, err := client.Offers.List(context.Background(), sdk.OfferListParams{
-				Limit:          sdk.F[string]("limit"),
 				AfterID:        sdk.F[string]("offr_1234"),
 				BeforeID:       sdk.F[string]("offr_1234"),
 				CandidateEmail: sdk.F[string]("john@joinwarp.com"),
+				Limit:          sdk.F[string]("limit"),
 				Statuses:       sdk.F[[]sdk.OfferListParamsStatus]([]sdk.OfferListParamsStatus{"draft"}),
 				WorkerTypes:    sdk.F[[]sdk.OfferListParamsWorkerType]([]sdk.OfferListParamsWorkerType{"employee"}),
 			})

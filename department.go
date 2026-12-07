@@ -47,9 +47,7 @@ func NewDepartmentService(opts ...option.RequestOption) (r *DepartmentService) {
 //
 // Example:
 //
-//	department, err := client.Departments.List(context.Background(), sdk.DepartmentListParams{
-//		Limit: sdk.F[string]("limit"),
-//	})
+//	department, err := client.Departments.List(context.Background(), sdk.DepartmentListParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -124,11 +122,11 @@ func (r *DepartmentService) Update(ctx context.Context, id string, body Departme
 }
 
 type DepartmentListParams struct {
-	Limit param.Field[string] `query:"limit" api:"required"`
 	// The unique public id of the department
 	AfterID param.Field[string] `query:"afterId"`
 	// The unique public id of the department
 	BeforeID param.Field[string] `query:"beforeId"`
+	Limit    param.Field[string] `query:"limit"`
 }
 
 // URLQuery serializes [DepartmentListParams]'s query parameters as `url.Values`.

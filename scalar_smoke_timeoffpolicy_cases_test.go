@@ -17,9 +17,7 @@ func TestScalarSmokeTimeOffPolicyService(t *testing.T) {
 	scalarSmokeCase(t, "timeOff.policies.list:required", "list", "/v1/time_off/policies", "list: required params", func() {
 		client := scalarSmokeClient
 		{
-			policy, err := client.TimeOff.Policies.List(context.Background(), sdk.TimeOffPolicyListParams{
-				Limit: sdk.F[string]("limit"),
-			})
+			policy, err := client.TimeOff.Policies.List(context.Background(), sdk.TimeOffPolicyListParams{})
 			if err != nil {
 				panic(err)
 			}
@@ -31,9 +29,9 @@ func TestScalarSmokeTimeOffPolicyService(t *testing.T) {
 		client := scalarSmokeClient
 		{
 			policy, err := client.TimeOff.Policies.List(context.Background(), sdk.TimeOffPolicyListParams{
-				Limit:    sdk.F[string]("limit"),
 				AfterID:  sdk.F[string]("top_1234"),
 				BeforeID: sdk.F[string]("top_1234"),
+				Limit:    sdk.F[string]("limit"),
 			})
 			if err != nil {
 				panic(err)

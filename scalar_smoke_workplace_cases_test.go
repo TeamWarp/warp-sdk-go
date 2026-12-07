@@ -17,9 +17,7 @@ func TestScalarSmokeWorkplaceService(t *testing.T) {
 	scalarSmokeCase(t, "workplaces.list:required", "list", "/v1/workplaces", "list: required params", func() {
 		client := scalarSmokeClient
 		{
-			workplace, err := client.Workplaces.List(context.Background(), sdk.WorkplaceListParams{
-				Limit: sdk.F[string]("limit"),
-			})
+			workplace, err := client.Workplaces.List(context.Background(), sdk.WorkplaceListParams{})
 			if err != nil {
 				panic(err)
 			}
@@ -31,9 +29,9 @@ func TestScalarSmokeWorkplaceService(t *testing.T) {
 		client := scalarSmokeClient
 		{
 			workplace, err := client.Workplaces.List(context.Background(), sdk.WorkplaceListParams{
-				Limit:    sdk.F[string]("limit"),
 				AfterID:  sdk.F[string]("wkp_1234"),
 				BeforeID: sdk.F[string]("wkp_1234"),
+				Limit:    sdk.F[string]("limit"),
 			})
 			if err != nil {
 				panic(err)

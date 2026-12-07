@@ -17,9 +17,7 @@ func TestScalarSmokeDepartmentService(t *testing.T) {
 	scalarSmokeCase(t, "departments.list:required", "list", "/v1/departments", "list: required params", func() {
 		client := scalarSmokeClient
 		{
-			department, err := client.Departments.List(context.Background(), sdk.DepartmentListParams{
-				Limit: sdk.F[string]("limit"),
-			})
+			department, err := client.Departments.List(context.Background(), sdk.DepartmentListParams{})
 			if err != nil {
 				panic(err)
 			}
@@ -31,9 +29,9 @@ func TestScalarSmokeDepartmentService(t *testing.T) {
 		client := scalarSmokeClient
 		{
 			department, err := client.Departments.List(context.Background(), sdk.DepartmentListParams{
-				Limit:    sdk.F[string]("limit"),
 				AfterID:  sdk.F[string]("dpt_1234"),
 				BeforeID: sdk.F[string]("dpt_1234"),
+				Limit:    sdk.F[string]("limit"),
 			})
 			if err != nil {
 				panic(err)

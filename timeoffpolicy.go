@@ -51,9 +51,7 @@ func NewTimeOffPolicyService(opts ...option.RequestOption) (r *TimeOffPolicyServ
 //
 // Example:
 //
-//	policy, err := client.TimeOff.Policies.List(context.Background(), sdk.TimeOffPolicyListParams{
-//		Limit: sdk.F[string]("limit"),
-//	})
+//	policy, err := client.TimeOff.Policies.List(context.Background(), sdk.TimeOffPolicyListParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -98,9 +96,9 @@ func (r *TimeOffPolicyService) Get(ctx context.Context, id string, opts ...optio
 }
 
 type TimeOffPolicyListParams struct {
-	Limit    param.Field[string] `query:"limit" api:"required"`
 	AfterID  param.Field[string] `query:"afterId"`
 	BeforeID param.Field[string] `query:"beforeId"`
+	Limit    param.Field[string] `query:"limit"`
 }
 
 // URLQuery serializes [TimeOffPolicyListParams]'s query parameters as `url.Values`.

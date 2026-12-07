@@ -47,9 +47,7 @@ func NewOfferService(opts ...option.RequestOption) (r *OfferService) {
 //
 // Example:
 //
-//	offer, err := client.Offers.List(context.Background(), sdk.OfferListParams{
-//		Limit: sdk.F[string]("limit"),
-//	})
+//	offer, err := client.Offers.List(context.Background(), sdk.OfferListParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -305,13 +303,13 @@ func (r PublicMoneyAmountCurrency) IsKnown() bool {
 }
 
 type OfferListParams struct {
-	Limit param.Field[string] `query:"limit" api:"required"`
 	// The tag of the offer.
 	AfterID param.Field[string] `query:"afterId"`
 	// The tag of the offer.
 	BeforeID param.Field[string] `query:"beforeId"`
 	// An email with a reasonably valid regex (based on RFC 5321 atext characters)
 	CandidateEmail param.Field[string]                      `query:"candidateEmail" format:"email"`
+	Limit          param.Field[string]                      `query:"limit"`
 	Statuses       param.Field[[]OfferListParamsStatus]     `query:"statuses"`
 	WorkerTypes    param.Field[[]OfferListParamsWorkerType] `query:"workerTypes"`
 }

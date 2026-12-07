@@ -17,9 +17,7 @@ func TestScalarSmokeBankAccountService(t *testing.T) {
 	scalarSmokeCase(t, "bankAccounts.list:required", "list", "/v1/bank_accounts", "list: required params", func() {
 		client := scalarSmokeClient
 		{
-			bankAccount, err := client.BankAccounts.List(context.Background(), sdk.BankAccountListParams{
-				Limit: sdk.F[string]("limit"),
-			})
+			bankAccount, err := client.BankAccounts.List(context.Background(), sdk.BankAccountListParams{})
 			if err != nil {
 				panic(err)
 			}
@@ -31,9 +29,9 @@ func TestScalarSmokeBankAccountService(t *testing.T) {
 		client := scalarSmokeClient
 		{
 			bankAccount, err := client.BankAccounts.List(context.Background(), sdk.BankAccountListParams{
-				Limit:     sdk.F[string]("limit"),
 				AfterID:   sdk.F[string]("bank_1234"),
 				BeforeID:  sdk.F[string]("bank_1234"),
+				Limit:     sdk.F[string]("limit"),
 				Statuses:  sdk.F[[]sdk.BankAccountListParamsStatus]([]sdk.BankAccountListParamsStatus{"verified"}),
 				WorkerIDs: sdk.F[[]string]([]string{"wrk_1234"}),
 			})

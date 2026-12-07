@@ -47,9 +47,7 @@ func NewPayrollService(opts ...option.RequestOption) (r *PayrollService) {
 //
 // Example:
 //
-//	payroll, err := client.Payroll.List(context.Background(), sdk.PayrollListParams{
-//		Limit: sdk.F[string]("limit"),
-//	})
+//	payroll, err := client.Payroll.List(context.Background(), sdk.PayrollListParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -107,9 +105,7 @@ func (r *PayrollService) Get(ctx context.Context, id string, opts ...option.Requ
 //
 // Example:
 //
-//	payroll, err := client.Payroll.ListPaychecks(context.Background(), sdk.PayrollListPaychecksParams{
-//		Limit: sdk.F[string]("limit"),
-//	})
+//	payroll, err := client.Payroll.ListPaychecks(context.Background(), sdk.PayrollListPaychecksParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -1425,14 +1421,14 @@ func (r publicCurrencyMoneyAmount12JSON) RawJSON() string {
 }
 
 type PayrollListParams struct {
-	// The maximum number of payrolls to return, from 1 to 50.
-	Limit param.Field[string] `query:"limit" api:"required"`
 	// Return payrolls after this payroll ID in the stable cursor order. Cannot be used
 	// with beforeId.
 	AfterID param.Field[string] `query:"afterId"`
 	// Return payrolls before this payroll ID in the stable cursor order. Cannot be
 	// used with afterId.
 	BeforeID param.Field[string] `query:"beforeId"`
+	// The maximum number of payrolls to return, from 1 to 50.
+	Limit param.Field[string] `query:"limit"`
 	// Pay cadences to include.
 	PayFrequencies param.Field[[]PublicPayFrequency] `query:"payFrequencies"`
 	// Exclusive end of the half-open pay-period-end range.
@@ -1460,8 +1456,6 @@ func (r PayrollListParams) URLQuery() (v url.Values) {
 }
 
 type PayrollListPaychecksParams struct {
-	// The maximum number of paychecks to return, from 1 to 50.
-	Limit param.Field[string] `query:"limit" api:"required"`
 	// Return paychecks after this paycheck ID in the stable cursor order. Cannot be
 	// used with beforeId.
 	AfterID param.Field[string] `query:"afterId"`
@@ -1470,6 +1464,8 @@ type PayrollListPaychecksParams struct {
 	BeforeID param.Field[string] `query:"beforeId"`
 	// Paycheck compensation currencies to include.
 	CompensationCurrencies param.Field[[]PublicPayrollCurrency] `query:"compensationCurrencies"`
+	// The maximum number of paychecks to return, from 1 to 50.
+	Limit param.Field[string] `query:"limit"`
 	// Pay cadences to include.
 	PayFrequencies param.Field[[]PublicPayFrequency] `query:"payFrequencies"`
 	// Exclusive end of the half-open payday range.

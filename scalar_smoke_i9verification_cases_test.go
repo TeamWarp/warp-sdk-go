@@ -17,9 +17,7 @@ func TestScalarSmokeI9VerificationService(t *testing.T) {
 	scalarSmokeCase(t, "i9Verifications.list:required", "list", "/v1/i9_verifications", "list: required params", func() {
 		client := scalarSmokeClient
 		{
-			i9Verification, err := client.I9Verifications.List(context.Background(), sdk.I9VerificationListParams{
-				Limit: sdk.F[string]("limit"),
-			})
+			i9Verification, err := client.I9Verifications.List(context.Background(), sdk.I9VerificationListParams{})
 			if err != nil {
 				panic(err)
 			}
@@ -31,9 +29,9 @@ func TestScalarSmokeI9VerificationService(t *testing.T) {
 		client := scalarSmokeClient
 		{
 			i9Verification, err := client.I9Verifications.List(context.Background(), sdk.I9VerificationListParams{
-				Limit:     sdk.F[string]("limit"),
 				AfterID:   sdk.F[string]("i9v_1234"),
 				BeforeID:  sdk.F[string]("i9v_1234"),
+				Limit:     sdk.F[string]("limit"),
 				Statuses:  sdk.F[[]sdk.I9VerificationListParamsStatus]([]sdk.I9VerificationListParamsStatus{"not_started"}),
 				WorkerIDs: sdk.F[[]string]([]string{"wrk_1234"}),
 			})

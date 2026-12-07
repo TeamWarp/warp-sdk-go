@@ -53,7 +53,6 @@ func NewPaySplitService(opts ...option.RequestOption) (r *PaySplitService) {
 // Example:
 //
 //	paySplit, err := client.PaySplits.List(context.Background(), sdk.PaySplitListParams{
-//		Limit:    sdk.F[string]("limit"),
 //		Statuses: sdk.F[[]sdk.PublicPaySplitStatus]([]sdk.PublicPaySplitStatus{"active"}),
 //	})
 //	if err != nil {
@@ -482,14 +481,14 @@ func (r PublicPaySplitRemainderAllocationType) IsKnown() bool {
 }
 
 type PaySplitListParams struct {
-	Limit param.Field[string] `query:"limit" api:"required"`
-	// Statuses as repeated parameters. Defaults to active; explicitly request inactive
-	// or both to include retained configurations.
-	Statuses param.Field[[]PublicPaySplitStatus] `query:"statuses" api:"required"`
 	// The tag of the bank account pay split.
 	AfterID param.Field[string] `query:"afterId"`
 	// The tag of the bank account pay split.
 	BeforeID param.Field[string] `query:"beforeId"`
+	Limit    param.Field[string] `query:"limit"`
+	// Statuses as repeated parameters. Defaults to active; explicitly request inactive
+	// or both to include retained configurations.
+	Statuses param.Field[[]PublicPaySplitStatus] `query:"statuses"`
 	// Configuration types as repeated parameters. Omit for all types.
 	Types param.Field[[]PaySplitListParamsType] `query:"types"`
 	// Worker IDs as repeated parameters. Omit for all workers. Unknown or foreign IDs

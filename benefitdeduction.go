@@ -51,10 +51,7 @@ func NewBenefitDeductionService(opts ...option.RequestOption) (r *BenefitDeducti
 //
 // Example:
 //
-//	deduction, err := client.Benefits.Deductions.List(context.Background(), sdk.BenefitDeductionListParams{
-//		Limit:    sdk.F[string]("limit"),
-//		Statuses: sdk.F[[]sdk.PublicBenefitDeductionStatus]([]sdk.PublicBenefitDeductionStatus{"active"}),
-//	})
+//	deduction, err := client.Benefits.Deductions.List(context.Background(), sdk.BenefitDeductionListParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -77,7 +74,7 @@ func (r *BenefitDeductionService) List(ctx context.Context, query BenefitDeducti
 //
 // Returns:
 //
-//	*PublicBenefitDeduction1
+//	*PublicBenefitDeduction
 //
 // Example:
 //
@@ -103,7 +100,7 @@ func (r *BenefitDeductionService) List(ctx context.Context, query BenefitDeducti
 //	}
 //
 //	fmt.Println(deduction)
-func (r *BenefitDeductionService) New(ctx context.Context, body BenefitDeductionNewParams, opts ...option.RequestOption) (res *PublicBenefitDeduction1, err error) {
+func (r *BenefitDeductionService) New(ctx context.Context, body BenefitDeductionNewParams, opts ...option.RequestOption) (res *PublicBenefitDeduction, err error) {
 	opts = slices.Concat(r.Options, opts)
 	path := "v1/benefits/deductions"
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, body, &res, opts...)
@@ -283,121 +280,6 @@ const (
 func (r PublicBenefitDeductionRecurrence) IsKnown() bool {
 	switch r {
 	case PublicBenefitDeductionRecurrenceRecurring, PublicBenefitDeductionRecurrenceOneTime:
-		return true
-	}
-	return false
-}
-
-type PublicBenefitDeduction1 struct {
-	// Stable identifier shared by every internal version of this deduction.
-	ID string `json:"id" api:"required"`
-	// How the employee and employer contributions are calculated.
-	Calculation PublicBenefitDeductionCalculation `json:"calculation" api:"required"`
-	// The broad reporting category. The type field identifies the specific payroll
-	// deduction.
-	Category           PublicBenefitDeductionCategory `json:"category" api:"required"`
-	CreatedAt          string                         `json:"createdAt" api:"required"`
-	EffectiveEndDate   string                         `json:"effectiveEndDate" api:"required,nullable"`
-	EffectiveStartDate string                         `json:"effectiveStartDate" api:"required"`
-	// The deduction name shown in payroll and benefits surfaces.
-	Name string `json:"name" api:"required"`
-	// The associated benefit plan, or null for a planless payroll deduction.
-	Plan PublicBenefitDeductionPlan `json:"plan" api:"required,nullable"`
-	// Whether the deduction recurs or applies once.
-	Recurrence PublicBenefitDeduction1Recurrence `json:"recurrence" api:"required"`
-	// The public lifecycle status of the current deduction version.
-	Status PublicBenefitDeductionStatus `json:"status" api:"required"`
-	// The specific payroll deduction type within the broader category.
-	Type      PublicBenefitDeduction1Type `json:"type" api:"required"`
-	UpdatedAt string                      `json:"updatedAt" api:"required"`
-	// Basic identifying information for a worker associated with another resource.
-	Worker PublicWorkerReference       `json:"worker" api:"required"`
-	JSON   publicBenefitDeduction1JSON `json:"-"`
-}
-
-// publicBenefitDeduction1JSON contains the JSON metadata for the struct [PublicBenefitDeduction1]
-type publicBenefitDeduction1JSON struct {
-	ID                 apijson.Field
-	Calculation        apijson.Field
-	Category           apijson.Field
-	CreatedAt          apijson.Field
-	EffectiveEndDate   apijson.Field
-	EffectiveStartDate apijson.Field
-	Name               apijson.Field
-	Plan               apijson.Field
-	Recurrence         apijson.Field
-	Status             apijson.Field
-	Type               apijson.Field
-	UpdatedAt          apijson.Field
-	Worker             apijson.Field
-	raw                string
-	ExtraFields        map[string]apijson.Field
-}
-
-func (r *PublicBenefitDeduction1) UnmarshalJSON(data []byte) (err error) {
-	return apijson.UnmarshalRoot(data, r)
-}
-
-func (r publicBenefitDeduction1JSON) RawJSON() string {
-	return r.raw
-}
-
-type PublicBenefitDeduction1Type string
-
-const (
-	PublicBenefitDeduction1TypeMedical                 PublicBenefitDeduction1Type = "medical"
-	PublicBenefitDeduction1TypeDental                  PublicBenefitDeduction1Type = "dental"
-	PublicBenefitDeduction1TypeVision                  PublicBenefitDeduction1Type = "vision"
-	PublicBenefitDeduction1TypeLife                    PublicBenefitDeduction1Type = "life"
-	PublicBenefitDeduction1TypeShortTermDisability     PublicBenefitDeduction1Type = "short_term_disability"
-	PublicBenefitDeduction1TypeLongTermDisability      PublicBenefitDeduction1Type = "long_term_disability"
-	PublicBenefitDeduction1Type401k                    PublicBenefitDeduction1Type = "401k"
-	PublicBenefitDeduction1TypeRoth401k                PublicBenefitDeduction1Type = "roth_401k"
-	PublicBenefitDeduction1Type403b                    PublicBenefitDeduction1Type = "403b"
-	PublicBenefitDeduction1TypeRoth403b                PublicBenefitDeduction1Type = "roth_403b"
-	PublicBenefitDeduction1Type457                     PublicBenefitDeduction1Type = "457"
-	PublicBenefitDeduction1TypeRoth457                 PublicBenefitDeduction1Type = "roth_457"
-	PublicBenefitDeduction1TypeHsa                     PublicBenefitDeduction1Type = "hsa"
-	PublicBenefitDeduction1TypeFsaMedical              PublicBenefitDeduction1Type = "fsa_medical"
-	PublicBenefitDeduction1TypeFsaDependentCare        PublicBenefitDeduction1Type = "fsa_dependent_care"
-	PublicBenefitDeduction1TypeTransit                 PublicBenefitDeduction1Type = "transit"
-	PublicBenefitDeduction1TypeParking                 PublicBenefitDeduction1Type = "parking"
-	PublicBenefitDeduction1TypeAccident                PublicBenefitDeduction1Type = "accident"
-	PublicBenefitDeduction1TypeCancer                  PublicBenefitDeduction1Type = "cancer"
-	PublicBenefitDeduction1TypeCriticalIllness         PublicBenefitDeduction1Type = "critical_illness"
-	PublicBenefitDeduction1TypeHospital                PublicBenefitDeduction1Type = "hospital"
-	PublicBenefitDeduction1TypeMedicalOther            PublicBenefitDeduction1Type = "medical_other"
-	PublicBenefitDeduction1TypeSimpleIra               PublicBenefitDeduction1Type = "simple_ira"
-	PublicBenefitDeduction1TypeRothSimpleIra           PublicBenefitDeduction1Type = "roth_simple_ira"
-	PublicBenefitDeduction1TypeNqdc                    PublicBenefitDeduction1Type = "nqdc"
-	PublicBenefitDeduction1TypeNontaxableFringe        PublicBenefitDeduction1Type = "nontaxable_fringe"
-	PublicBenefitDeduction1TypePucc                    PublicBenefitDeduction1Type = "pucc"
-	PublicBenefitDeduction1TypeVoluntary               PublicBenefitDeduction1Type = "voluntary"
-	PublicBenefitDeduction1TypePostTax                 PublicBenefitDeduction1Type = "post_tax"
-	PublicBenefitDeduction1TypeOther                   PublicBenefitDeduction1Type = "other"
-	PublicBenefitDeduction1TypeVoluntaryLife           PublicBenefitDeduction1Type = "voluntary_life"
-	PublicBenefitDeduction1TypeMiscellaneous           PublicBenefitDeduction1Type = "miscellaneous"
-	PublicBenefitDeduction1TypeRetirementLoanRepayment PublicBenefitDeduction1Type = "retirement_loan_repayment"
-)
-
-func (r PublicBenefitDeduction1Type) IsKnown() bool {
-	switch r {
-	case PublicBenefitDeduction1TypeMedical, PublicBenefitDeduction1TypeDental, PublicBenefitDeduction1TypeVision, PublicBenefitDeduction1TypeLife, PublicBenefitDeduction1TypeShortTermDisability, PublicBenefitDeduction1TypeLongTermDisability, PublicBenefitDeduction1Type401k, PublicBenefitDeduction1TypeRoth401k, PublicBenefitDeduction1Type403b, PublicBenefitDeduction1TypeRoth403b, PublicBenefitDeduction1Type457, PublicBenefitDeduction1TypeRoth457, PublicBenefitDeduction1TypeHsa, PublicBenefitDeduction1TypeFsaMedical, PublicBenefitDeduction1TypeFsaDependentCare, PublicBenefitDeduction1TypeTransit, PublicBenefitDeduction1TypeParking, PublicBenefitDeduction1TypeAccident, PublicBenefitDeduction1TypeCancer, PublicBenefitDeduction1TypeCriticalIllness, PublicBenefitDeduction1TypeHospital, PublicBenefitDeduction1TypeMedicalOther, PublicBenefitDeduction1TypeSimpleIra, PublicBenefitDeduction1TypeRothSimpleIra, PublicBenefitDeduction1TypeNqdc, PublicBenefitDeduction1TypeNontaxableFringe, PublicBenefitDeduction1TypePucc, PublicBenefitDeduction1TypeVoluntary, PublicBenefitDeduction1TypePostTax, PublicBenefitDeduction1TypeOther, PublicBenefitDeduction1TypeVoluntaryLife, PublicBenefitDeduction1TypeMiscellaneous, PublicBenefitDeduction1TypeRetirementLoanRepayment:
-		return true
-	}
-	return false
-}
-
-type PublicBenefitDeduction1Recurrence string
-
-const (
-	PublicBenefitDeduction1RecurrenceRecurring PublicBenefitDeduction1Recurrence = "recurring"
-	PublicBenefitDeduction1RecurrenceOneTime   PublicBenefitDeduction1Recurrence = "one_time"
-)
-
-func (r PublicBenefitDeduction1Recurrence) IsKnown() bool {
-	switch r {
-	case PublicBenefitDeduction1RecurrenceRecurring, PublicBenefitDeduction1RecurrenceOneTime:
 		return true
 	}
 	return false
@@ -735,15 +617,15 @@ func (r PercentageBenefitInputType) IsKnown() bool {
 }
 
 type BenefitDeductionListParams struct {
-	Limit    param.Field[string]                         `query:"limit" api:"required"`
-	Statuses param.Field[[]PublicBenefitDeductionStatus] `query:"statuses" api:"required"`
 	// The version-group tag of a payroll benefit deduction. Stable across edits.
 	AfterID param.Field[string] `query:"afterId"`
 	// The version-group tag of a payroll benefit deduction. Stable across edits.
 	BeforeID          param.Field[string]                           `query:"beforeId"`
 	Categories        param.Field[[]PublicBenefitDeductionCategory] `query:"categories"`
 	HealthPlanIDs     param.Field[[]string]                         `query:"healthPlanIds"`
+	Limit             param.Field[string]                           `query:"limit"`
 	RetirementPlanIDs param.Field[[]string]                         `query:"retirementPlanIds"`
+	Statuses          param.Field[[]PublicBenefitDeductionStatus]   `query:"statuses"`
 	Types             param.Field[[]BenefitDeductionListParamsType] `query:"types"`
 	WorkerIDs         param.Field[[]string]                         `query:"workerIds"`
 }

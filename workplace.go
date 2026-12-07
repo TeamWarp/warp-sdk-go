@@ -47,9 +47,7 @@ func NewWorkplaceService(opts ...option.RequestOption) (r *WorkplaceService) {
 //
 // Example:
 //
-//	workplace, err := client.Workplaces.List(context.Background(), sdk.WorkplaceListParams{
-//		Limit: sdk.F[string]("limit"),
-//	})
+//	workplace, err := client.Workplaces.List(context.Background(), sdk.WorkplaceListParams{})
 //	if err != nil {
 //		panic(err)
 //	}
@@ -132,11 +130,11 @@ func (r *WorkplaceService) Update(ctx context.Context, id string, body Workplace
 }
 
 type WorkplaceListParams struct {
-	Limit param.Field[string] `query:"limit" api:"required"`
 	// Public workplace identifier
 	AfterID param.Field[string] `query:"afterId"`
 	// Public workplace identifier
 	BeforeID param.Field[string] `query:"beforeId"`
+	Limit    param.Field[string] `query:"limit"`
 }
 
 // URLQuery serializes [WorkplaceListParams]'s query parameters as `url.Values`.
