@@ -1046,328 +1046,328 @@ func (r CustomFieldUpsertValueParams) MarshalJSON() (data []byte, err error) {
 }
 
 type CustomFieldUpsertValueParamsValueUnion struct {
-	OfCustomFieldUpsertValueParamsValueVariant0 *CustomFieldUpsertValueParamsValueVariant0 `json:",omitzero,inline"`
-	OfCustomFieldUpsertValueParamsValueVariant1 *CustomFieldUpsertValueParamsValueVariant1 `json:",omitzero,inline"`
-	OfCustomFieldUpsertValueParamsValueVariant2 *CustomFieldUpsertValueParamsValueVariant2 `json:",omitzero,inline"`
-	OfCustomFieldUpsertValueParamsValueVariant3 *CustomFieldUpsertValueParamsValueVariant3 `json:",omitzero,inline"`
-	OfCustomFieldUpsertValueParamsValueVariant4 *CustomFieldUpsertValueParamsValueVariant4 `json:",omitzero,inline"`
-	OfCustomFieldUpsertValueParamsValueVariant5 *CustomFieldUpsertValueParamsValueVariant5 `json:",omitzero,inline"`
-	OfCustomFieldUpsertValueParamsValueVariant6 *CustomFieldUpsertValueParamsValueVariant6 `json:",omitzero,inline"`
-	OfCustomFieldUpsertValueParamsValueVariant7 *CustomFieldUpsertValueParamsValueVariant7 `json:",omitzero,inline"`
+	OfCustomFieldUpsertValueParamsValueText        *CustomFieldUpsertValueParamsValueText        `json:",omitzero,inline"`
+	OfCustomFieldUpsertValueParamsValueNumber      *CustomFieldUpsertValueParamsValueNumber      `json:",omitzero,inline"`
+	OfCustomFieldUpsertValueParamsValueDate        *CustomFieldUpsertValueParamsValueDate        `json:",omitzero,inline"`
+	OfCustomFieldUpsertValueParamsValueBoolean     *CustomFieldUpsertValueParamsValueBoolean     `json:",omitzero,inline"`
+	OfCustomFieldUpsertValueParamsValueCurrency    *CustomFieldUpsertValueParamsValueCurrency    `json:",omitzero,inline"`
+	OfCustomFieldUpsertValueParamsValuePercentage  *CustomFieldUpsertValueParamsValuePercentage  `json:",omitzero,inline"`
+	OfCustomFieldUpsertValueParamsValueSelect      *CustomFieldUpsertValueParamsValueSelect      `json:",omitzero,inline"`
+	OfCustomFieldUpsertValueParamsValueMultiSelect *CustomFieldUpsertValueParamsValueMultiSelect `json:",omitzero,inline"`
 	paramUnion
 }
 
 func (u CustomFieldUpsertValueParamsValueUnion) MarshalJSON() ([]byte, error) {
-	return param.MarshalUnion(u, u.OfCustomFieldUpsertValueParamsValueVariant0, u.OfCustomFieldUpsertValueParamsValueVariant1, u.OfCustomFieldUpsertValueParamsValueVariant2, u.OfCustomFieldUpsertValueParamsValueVariant3, u.OfCustomFieldUpsertValueParamsValueVariant4, u.OfCustomFieldUpsertValueParamsValueVariant5, u.OfCustomFieldUpsertValueParamsValueVariant6, u.OfCustomFieldUpsertValueParamsValueVariant7)
+	return param.MarshalUnion(u, u.OfCustomFieldUpsertValueParamsValueText, u.OfCustomFieldUpsertValueParamsValueNumber, u.OfCustomFieldUpsertValueParamsValueDate, u.OfCustomFieldUpsertValueParamsValueBoolean, u.OfCustomFieldUpsertValueParamsValueCurrency, u.OfCustomFieldUpsertValueParamsValuePercentage, u.OfCustomFieldUpsertValueParamsValueSelect, u.OfCustomFieldUpsertValueParamsValueMultiSelect)
 }
 func (u *CustomFieldUpsertValueParamsValueUnion) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, u)
 }
 
-type CustomFieldUpsertValueParamsValueVariant0 struct {
-	Type  param.Field[CustomFieldUpsertValueParamsValueVariant0Type] `json:"type" api:"required"`
-	Value param.Field[string]                                        `json:"value" api:"required"`
+type CustomFieldUpsertValueParamsValueText struct {
+	Type  param.Field[CustomFieldUpsertValueParamsValueTextType] `json:"type" api:"required"`
+	Value param.Field[string]                                    `json:"value" api:"required"`
 }
 
-func (r CustomFieldUpsertValueParamsValueVariant0) MarshalJSON() (data []byte, err error) {
+func (r CustomFieldUpsertValueParamsValueText) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 
-type CustomFieldUpsertValueParamsValueVariant1 struct {
-	Type  param.Field[CustomFieldUpsertValueParamsValueVariant1Type]       `json:"type" api:"required"`
-	Value param.Field[CustomFieldUpsertValueParamsValueVariant1ValueUnion] `json:"value" api:"required"`
+type CustomFieldUpsertValueParamsValueNumber struct {
+	Type  param.Field[CustomFieldUpsertValueParamsValueNumberType]       `json:"type" api:"required"`
+	Value param.Field[CustomFieldUpsertValueParamsValueNumberValueUnion] `json:"value" api:"required"`
 }
 
-func (r CustomFieldUpsertValueParamsValueVariant1) MarshalJSON() (data []byte, err error) {
+func (r CustomFieldUpsertValueParamsValueNumber) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 
-type CustomFieldUpsertValueParamsValueVariant2 struct {
-	Type  param.Field[CustomFieldUpsertValueParamsValueVariant2Type] `json:"type" api:"required"`
-	Value param.Field[string]                                        `json:"value" api:"required"`
+type CustomFieldUpsertValueParamsValueDate struct {
+	Type  param.Field[CustomFieldUpsertValueParamsValueDateType] `json:"type" api:"required"`
+	Value param.Field[string]                                    `json:"value" api:"required"`
 }
 
-func (r CustomFieldUpsertValueParamsValueVariant2) MarshalJSON() (data []byte, err error) {
+func (r CustomFieldUpsertValueParamsValueDate) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 
-type CustomFieldUpsertValueParamsValueVariant3 struct {
-	Type  param.Field[CustomFieldUpsertValueParamsValueVariant3Type] `json:"type" api:"required"`
-	Value param.Field[bool]                                          `json:"value" api:"required"`
+type CustomFieldUpsertValueParamsValueBoolean struct {
+	Type  param.Field[CustomFieldUpsertValueParamsValueBooleanType] `json:"type" api:"required"`
+	Value param.Field[bool]                                         `json:"value" api:"required"`
 }
 
-func (r CustomFieldUpsertValueParamsValueVariant3) MarshalJSON() (data []byte, err error) {
+func (r CustomFieldUpsertValueParamsValueBoolean) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 
-type CustomFieldUpsertValueParamsValueVariant4 struct {
+type CustomFieldUpsertValueParamsValueCurrency struct {
 	// Integer base units of currencyCode (e.g. cents).
 	Amount       param.Field[int64]                                                 `json:"amount" api:"required"`
-	CurrencyCode param.Field[CustomFieldUpsertValueParamsValueVariant4CurrencyCode] `json:"currencyCode" api:"required"`
-	Type         param.Field[CustomFieldUpsertValueParamsValueVariant4Type]         `json:"type" api:"required"`
+	CurrencyCode param.Field[CustomFieldUpsertValueParamsValueCurrencyCurrencyCode] `json:"currencyCode" api:"required"`
+	Type         param.Field[CustomFieldUpsertValueParamsValueCurrencyType]         `json:"type" api:"required"`
 }
 
-func (r CustomFieldUpsertValueParamsValueVariant4) MarshalJSON() (data []byte, err error) {
+func (r CustomFieldUpsertValueParamsValueCurrency) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 
-type CustomFieldUpsertValueParamsValueVariant5 struct {
-	Type  param.Field[CustomFieldUpsertValueParamsValueVariant5Type]       `json:"type" api:"required"`
-	Value param.Field[CustomFieldUpsertValueParamsValueVariant5ValueUnion] `json:"value" api:"required"`
+type CustomFieldUpsertValueParamsValuePercentage struct {
+	Type  param.Field[CustomFieldUpsertValueParamsValuePercentageType]       `json:"type" api:"required"`
+	Value param.Field[CustomFieldUpsertValueParamsValuePercentageValueUnion] `json:"value" api:"required"`
 }
 
-func (r CustomFieldUpsertValueParamsValueVariant5) MarshalJSON() (data []byte, err error) {
+func (r CustomFieldUpsertValueParamsValuePercentage) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 
-type CustomFieldUpsertValueParamsValueVariant6 struct {
+type CustomFieldUpsertValueParamsValueSelect struct {
 	// The tag of a company custom worker field option.
-	OptionID param.Field[string]                                        `json:"optionId" api:"required"`
-	Type     param.Field[CustomFieldUpsertValueParamsValueVariant6Type] `json:"type" api:"required"`
+	OptionID param.Field[string]                                      `json:"optionId" api:"required"`
+	Type     param.Field[CustomFieldUpsertValueParamsValueSelectType] `json:"type" api:"required"`
 }
 
-func (r CustomFieldUpsertValueParamsValueVariant6) MarshalJSON() (data []byte, err error) {
+func (r CustomFieldUpsertValueParamsValueSelect) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 
-type CustomFieldUpsertValueParamsValueVariant7 struct {
-	OptionIDs param.Field[[]string]                                      `json:"optionIds" api:"required"`
-	Type      param.Field[CustomFieldUpsertValueParamsValueVariant7Type] `json:"type" api:"required"`
+type CustomFieldUpsertValueParamsValueMultiSelect struct {
+	OptionIDs param.Field[[]string]                                         `json:"optionIds" api:"required"`
+	Type      param.Field[CustomFieldUpsertValueParamsValueMultiSelectType] `json:"type" api:"required"`
 }
 
-func (r CustomFieldUpsertValueParamsValueVariant7) MarshalJSON() (data []byte, err error) {
+func (r CustomFieldUpsertValueParamsValueMultiSelect) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 
-type CustomFieldUpsertValueParamsValueVariant0Type string
+type CustomFieldUpsertValueParamsValueTextType string
 
 const (
-	CustomFieldUpsertValueParamsValueVariant0TypeText CustomFieldUpsertValueParamsValueVariant0Type = "text"
+	CustomFieldUpsertValueParamsValueTextTypeText CustomFieldUpsertValueParamsValueTextType = "text"
 )
 
-func (r CustomFieldUpsertValueParamsValueVariant0Type) IsKnown() bool {
+func (r CustomFieldUpsertValueParamsValueTextType) IsKnown() bool {
 	switch r {
-	case CustomFieldUpsertValueParamsValueVariant0TypeText:
+	case CustomFieldUpsertValueParamsValueTextTypeText:
 		return true
 	}
 	return false
 }
 
-type CustomFieldUpsertValueParamsValueVariant1Type string
+type CustomFieldUpsertValueParamsValueNumberType string
 
 const (
-	CustomFieldUpsertValueParamsValueVariant1TypeNumber CustomFieldUpsertValueParamsValueVariant1Type = "number"
+	CustomFieldUpsertValueParamsValueNumberTypeNumber CustomFieldUpsertValueParamsValueNumberType = "number"
 )
 
-func (r CustomFieldUpsertValueParamsValueVariant1Type) IsKnown() bool {
+func (r CustomFieldUpsertValueParamsValueNumberType) IsKnown() bool {
 	switch r {
-	case CustomFieldUpsertValueParamsValueVariant1TypeNumber:
+	case CustomFieldUpsertValueParamsValueNumberTypeNumber:
 		return true
 	}
 	return false
 }
 
-// Union satisfied by [shared.UnionFloat], [CustomFieldUpsertValueParamsValueVariant1ValueString].
-type CustomFieldUpsertValueParamsValueVariant1ValueUnion interface {
-	ImplementsCustomFieldUpsertValueParamsValueVariant1ValueUnion()
+// Union satisfied by [shared.UnionFloat], [CustomFieldUpsertValueParamsValueNumberValueString].
+type CustomFieldUpsertValueParamsValueNumberValueUnion interface {
+	ImplementsCustomFieldUpsertValueParamsValueNumberValueUnion()
 }
 
-func (r CustomFieldUpsertValueParamsValueVariant1ValueString) ImplementsCustomFieldUpsertValueParamsValueVariant1ValueUnion() {
+func (r CustomFieldUpsertValueParamsValueNumberValueString) ImplementsCustomFieldUpsertValueParamsValueNumberValueUnion() {
 }
 
-type CustomFieldUpsertValueParamsValueVariant1ValueString string
+type CustomFieldUpsertValueParamsValueNumberValueString string
 
 const (
-	CustomFieldUpsertValueParamsValueVariant1ValueStringInfinity  CustomFieldUpsertValueParamsValueVariant1ValueString = "Infinity"
-	CustomFieldUpsertValueParamsValueVariant1ValueStringInfinity2 CustomFieldUpsertValueParamsValueVariant1ValueString = "-Infinity"
-	CustomFieldUpsertValueParamsValueVariant1ValueStringNaN       CustomFieldUpsertValueParamsValueVariant1ValueString = "NaN"
+	CustomFieldUpsertValueParamsValueNumberValueStringInfinity  CustomFieldUpsertValueParamsValueNumberValueString = "Infinity"
+	CustomFieldUpsertValueParamsValueNumberValueStringInfinity2 CustomFieldUpsertValueParamsValueNumberValueString = "-Infinity"
+	CustomFieldUpsertValueParamsValueNumberValueStringNaN       CustomFieldUpsertValueParamsValueNumberValueString = "NaN"
 )
 
-func (r CustomFieldUpsertValueParamsValueVariant1ValueString) IsKnown() bool {
+func (r CustomFieldUpsertValueParamsValueNumberValueString) IsKnown() bool {
 	switch r {
-	case CustomFieldUpsertValueParamsValueVariant1ValueStringInfinity, CustomFieldUpsertValueParamsValueVariant1ValueStringInfinity2, CustomFieldUpsertValueParamsValueVariant1ValueStringNaN:
+	case CustomFieldUpsertValueParamsValueNumberValueStringInfinity, CustomFieldUpsertValueParamsValueNumberValueStringInfinity2, CustomFieldUpsertValueParamsValueNumberValueStringNaN:
 		return true
 	}
 	return false
 }
 
-type CustomFieldUpsertValueParamsValueVariant2Type string
+type CustomFieldUpsertValueParamsValueDateType string
 
 const (
-	CustomFieldUpsertValueParamsValueVariant2TypeDate CustomFieldUpsertValueParamsValueVariant2Type = "date"
+	CustomFieldUpsertValueParamsValueDateTypeDate CustomFieldUpsertValueParamsValueDateType = "date"
 )
 
-func (r CustomFieldUpsertValueParamsValueVariant2Type) IsKnown() bool {
+func (r CustomFieldUpsertValueParamsValueDateType) IsKnown() bool {
 	switch r {
-	case CustomFieldUpsertValueParamsValueVariant2TypeDate:
+	case CustomFieldUpsertValueParamsValueDateTypeDate:
 		return true
 	}
 	return false
 }
 
-type CustomFieldUpsertValueParamsValueVariant3Type string
+type CustomFieldUpsertValueParamsValueBooleanType string
 
 const (
-	CustomFieldUpsertValueParamsValueVariant3TypeBoolean CustomFieldUpsertValueParamsValueVariant3Type = "boolean"
+	CustomFieldUpsertValueParamsValueBooleanTypeBoolean CustomFieldUpsertValueParamsValueBooleanType = "boolean"
 )
 
-func (r CustomFieldUpsertValueParamsValueVariant3Type) IsKnown() bool {
+func (r CustomFieldUpsertValueParamsValueBooleanType) IsKnown() bool {
 	switch r {
-	case CustomFieldUpsertValueParamsValueVariant3TypeBoolean:
+	case CustomFieldUpsertValueParamsValueBooleanTypeBoolean:
 		return true
 	}
 	return false
 }
 
-type CustomFieldUpsertValueParamsValueVariant4Type string
+type CustomFieldUpsertValueParamsValueCurrencyType string
 
 const (
-	CustomFieldUpsertValueParamsValueVariant4TypeCurrency CustomFieldUpsertValueParamsValueVariant4Type = "currency"
+	CustomFieldUpsertValueParamsValueCurrencyTypeCurrency CustomFieldUpsertValueParamsValueCurrencyType = "currency"
 )
 
-func (r CustomFieldUpsertValueParamsValueVariant4Type) IsKnown() bool {
+func (r CustomFieldUpsertValueParamsValueCurrencyType) IsKnown() bool {
 	switch r {
-	case CustomFieldUpsertValueParamsValueVariant4TypeCurrency:
+	case CustomFieldUpsertValueParamsValueCurrencyTypeCurrency:
 		return true
 	}
 	return false
 }
 
-type CustomFieldUpsertValueParamsValueVariant4CurrencyCode string
+type CustomFieldUpsertValueParamsValueCurrencyCurrencyCode string
 
 const (
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeUsd CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "USD"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeAud CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "AUD"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeBgn CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "BGN"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeBrl CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "BRL"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeCad CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "CAD"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeChf CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "CHF"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeCzk CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "CZK"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeDkk CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "DKK"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeEur CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "EUR"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeGbp CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "GBP"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeHkd CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "HKD"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeHuf CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "HUF"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeIdr CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "IDR"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeInr CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "INR"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeJpy CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "JPY"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeMyr CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "MYR"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeNok CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "NOK"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeNzd CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "NZD"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeCny CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "CNY"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodePln CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "PLN"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeRon CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "RON"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeTry CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "TRY"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeSek CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "SEK"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeSgd CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "SGD"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeAed CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "AED"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeArs CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "ARS"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeBdt CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "BDT"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeBwp CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "BWP"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeClp CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "CLP"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeCop CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "COP"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeCrc CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "CRC"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeEgp CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "EGP"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeFjd CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "FJD"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeGel CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "GEL"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeGhs CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "GHS"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeIls CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "ILS"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeKes CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "KES"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeKrw CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "KRW"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeLkr CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "LKR"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeMad CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "MAD"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeMxn CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "MXN"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeNpr CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "NPR"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodePhp CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "PHP"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodePkr CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "PKR"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeThb CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "THB"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeUah CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "UAH"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeUgx CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "UGX"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeUyu CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "UYU"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeVnd CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "VND"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeZar CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "ZAR"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeZmw CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "ZMW"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeTnd CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "TND"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeNgn CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "NGN"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeRsd CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "RSD"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeTwd CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "TWD"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeGtq CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "GTQ"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeHnl CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "HNL"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeDop CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "DOP"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeSar CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "SAR"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodeXaf CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "XAF"
-	CustomFieldUpsertValueParamsValueVariant4CurrencyCodePen CustomFieldUpsertValueParamsValueVariant4CurrencyCode = "PEN"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeUsd CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "USD"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeAud CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "AUD"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeBgn CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "BGN"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeBrl CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "BRL"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeCad CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "CAD"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeChf CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "CHF"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeCzk CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "CZK"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeDkk CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "DKK"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeEur CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "EUR"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeGbp CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "GBP"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeHkd CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "HKD"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeHuf CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "HUF"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeIdr CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "IDR"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeInr CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "INR"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeJpy CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "JPY"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeMyr CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "MYR"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeNok CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "NOK"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeNzd CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "NZD"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeCny CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "CNY"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodePln CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "PLN"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeRon CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "RON"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeTry CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "TRY"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeSek CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "SEK"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeSgd CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "SGD"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeAed CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "AED"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeArs CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "ARS"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeBdt CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "BDT"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeBwp CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "BWP"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeClp CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "CLP"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeCop CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "COP"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeCrc CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "CRC"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeEgp CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "EGP"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeFjd CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "FJD"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeGel CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "GEL"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeGhs CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "GHS"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeIls CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "ILS"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeKes CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "KES"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeKrw CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "KRW"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeLkr CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "LKR"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeMad CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "MAD"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeMxn CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "MXN"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeNpr CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "NPR"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodePhp CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "PHP"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodePkr CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "PKR"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeThb CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "THB"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeUah CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "UAH"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeUgx CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "UGX"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeUyu CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "UYU"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeVnd CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "VND"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeZar CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "ZAR"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeZmw CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "ZMW"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeTnd CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "TND"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeNgn CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "NGN"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeRsd CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "RSD"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeTwd CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "TWD"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeGtq CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "GTQ"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeHnl CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "HNL"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeDop CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "DOP"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeSar CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "SAR"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeXaf CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "XAF"
+	CustomFieldUpsertValueParamsValueCurrencyCurrencyCodePen CustomFieldUpsertValueParamsValueCurrencyCurrencyCode = "PEN"
 )
 
-func (r CustomFieldUpsertValueParamsValueVariant4CurrencyCode) IsKnown() bool {
+func (r CustomFieldUpsertValueParamsValueCurrencyCurrencyCode) IsKnown() bool {
 	switch r {
-	case CustomFieldUpsertValueParamsValueVariant4CurrencyCodeUsd, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeAud, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeBgn, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeBrl, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeCad, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeChf, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeCzk, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeDkk, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeEur, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeGbp, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeHkd, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeHuf, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeIdr, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeInr, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeJpy, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeMyr, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeNok, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeNzd, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeCny, CustomFieldUpsertValueParamsValueVariant4CurrencyCodePln, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeRon, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeTry, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeSek, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeSgd, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeAed, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeArs, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeBdt, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeBwp, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeClp, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeCop, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeCrc, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeEgp, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeFjd, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeGel, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeGhs, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeIls, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeKes, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeKrw, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeLkr, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeMad, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeMxn, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeNpr, CustomFieldUpsertValueParamsValueVariant4CurrencyCodePhp, CustomFieldUpsertValueParamsValueVariant4CurrencyCodePkr, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeThb, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeUah, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeUgx, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeUyu, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeVnd, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeZar, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeZmw, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeTnd, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeNgn, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeRsd, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeTwd, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeGtq, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeHnl, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeDop, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeSar, CustomFieldUpsertValueParamsValueVariant4CurrencyCodeXaf, CustomFieldUpsertValueParamsValueVariant4CurrencyCodePen:
+	case CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeUsd, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeAud, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeBgn, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeBrl, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeCad, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeChf, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeCzk, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeDkk, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeEur, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeGbp, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeHkd, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeHuf, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeIdr, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeInr, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeJpy, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeMyr, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeNok, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeNzd, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeCny, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodePln, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeRon, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeTry, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeSek, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeSgd, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeAed, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeArs, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeBdt, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeBwp, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeClp, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeCop, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeCrc, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeEgp, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeFjd, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeGel, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeGhs, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeIls, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeKes, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeKrw, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeLkr, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeMad, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeMxn, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeNpr, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodePhp, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodePkr, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeThb, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeUah, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeUgx, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeUyu, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeVnd, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeZar, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeZmw, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeTnd, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeNgn, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeRsd, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeTwd, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeGtq, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeHnl, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeDop, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeSar, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodeXaf, CustomFieldUpsertValueParamsValueCurrencyCurrencyCodePen:
 		return true
 	}
 	return false
 }
 
-type CustomFieldUpsertValueParamsValueVariant5Type string
+type CustomFieldUpsertValueParamsValuePercentageType string
 
 const (
-	CustomFieldUpsertValueParamsValueVariant5TypePercentage CustomFieldUpsertValueParamsValueVariant5Type = "percentage"
+	CustomFieldUpsertValueParamsValuePercentageTypePercentage CustomFieldUpsertValueParamsValuePercentageType = "percentage"
 )
 
-func (r CustomFieldUpsertValueParamsValueVariant5Type) IsKnown() bool {
+func (r CustomFieldUpsertValueParamsValuePercentageType) IsKnown() bool {
 	switch r {
-	case CustomFieldUpsertValueParamsValueVariant5TypePercentage:
+	case CustomFieldUpsertValueParamsValuePercentageTypePercentage:
 		return true
 	}
 	return false
 }
 
-// Union satisfied by [shared.UnionFloat], [CustomFieldUpsertValueParamsValueVariant5ValueString].
-type CustomFieldUpsertValueParamsValueVariant5ValueUnion interface {
-	ImplementsCustomFieldUpsertValueParamsValueVariant5ValueUnion()
+// Union satisfied by [shared.UnionFloat], [CustomFieldUpsertValueParamsValuePercentageValueString].
+type CustomFieldUpsertValueParamsValuePercentageValueUnion interface {
+	ImplementsCustomFieldUpsertValueParamsValuePercentageValueUnion()
 }
 
-func (r CustomFieldUpsertValueParamsValueVariant5ValueString) ImplementsCustomFieldUpsertValueParamsValueVariant5ValueUnion() {
+func (r CustomFieldUpsertValueParamsValuePercentageValueString) ImplementsCustomFieldUpsertValueParamsValuePercentageValueUnion() {
 }
 
-type CustomFieldUpsertValueParamsValueVariant5ValueString string
+type CustomFieldUpsertValueParamsValuePercentageValueString string
 
 const (
-	CustomFieldUpsertValueParamsValueVariant5ValueStringInfinity  CustomFieldUpsertValueParamsValueVariant5ValueString = "Infinity"
-	CustomFieldUpsertValueParamsValueVariant5ValueStringInfinity2 CustomFieldUpsertValueParamsValueVariant5ValueString = "-Infinity"
-	CustomFieldUpsertValueParamsValueVariant5ValueStringNaN       CustomFieldUpsertValueParamsValueVariant5ValueString = "NaN"
+	CustomFieldUpsertValueParamsValuePercentageValueStringInfinity  CustomFieldUpsertValueParamsValuePercentageValueString = "Infinity"
+	CustomFieldUpsertValueParamsValuePercentageValueStringInfinity2 CustomFieldUpsertValueParamsValuePercentageValueString = "-Infinity"
+	CustomFieldUpsertValueParamsValuePercentageValueStringNaN       CustomFieldUpsertValueParamsValuePercentageValueString = "NaN"
 )
 
-func (r CustomFieldUpsertValueParamsValueVariant5ValueString) IsKnown() bool {
+func (r CustomFieldUpsertValueParamsValuePercentageValueString) IsKnown() bool {
 	switch r {
-	case CustomFieldUpsertValueParamsValueVariant5ValueStringInfinity, CustomFieldUpsertValueParamsValueVariant5ValueStringInfinity2, CustomFieldUpsertValueParamsValueVariant5ValueStringNaN:
+	case CustomFieldUpsertValueParamsValuePercentageValueStringInfinity, CustomFieldUpsertValueParamsValuePercentageValueStringInfinity2, CustomFieldUpsertValueParamsValuePercentageValueStringNaN:
 		return true
 	}
 	return false
 }
 
-type CustomFieldUpsertValueParamsValueVariant6Type string
+type CustomFieldUpsertValueParamsValueSelectType string
 
 const (
-	CustomFieldUpsertValueParamsValueVariant6TypeSelect CustomFieldUpsertValueParamsValueVariant6Type = "select"
+	CustomFieldUpsertValueParamsValueSelectTypeSelect CustomFieldUpsertValueParamsValueSelectType = "select"
 )
 
-func (r CustomFieldUpsertValueParamsValueVariant6Type) IsKnown() bool {
+func (r CustomFieldUpsertValueParamsValueSelectType) IsKnown() bool {
 	switch r {
-	case CustomFieldUpsertValueParamsValueVariant6TypeSelect:
+	case CustomFieldUpsertValueParamsValueSelectTypeSelect:
 		return true
 	}
 	return false
 }
 
-type CustomFieldUpsertValueParamsValueVariant7Type string
+type CustomFieldUpsertValueParamsValueMultiSelectType string
 
 const (
-	CustomFieldUpsertValueParamsValueVariant7TypeMultiSelect CustomFieldUpsertValueParamsValueVariant7Type = "multi_select"
+	CustomFieldUpsertValueParamsValueMultiSelectTypeMultiSelect CustomFieldUpsertValueParamsValueMultiSelectType = "multi_select"
 )
 
-func (r CustomFieldUpsertValueParamsValueVariant7Type) IsKnown() bool {
+func (r CustomFieldUpsertValueParamsValueMultiSelectType) IsKnown() bool {
 	switch r {
-	case CustomFieldUpsertValueParamsValueVariant7TypeMultiSelect:
+	case CustomFieldUpsertValueParamsValueMultiSelectTypeMultiSelect:
 		return true
 	}
 	return false
