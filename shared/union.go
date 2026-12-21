@@ -19,8 +19,8 @@ func (UnionFloat) ImplementsCustomFieldNewOptionResponseSortOrderUnion()        
 func (UnionFloat) ImplementsCustomFieldNewParamsOptionsSortOrderUnion()                   {}
 func (UnionFloat) ImplementsCustomFieldUpdateOptionParamsSortOrderUnion()                 {}
 func (UnionFloat) ImplementsCustomFieldUpdateOptionResponseSortOrderUnion()               {}
-func (UnionFloat) ImplementsCustomFieldUpsertValueParamsValueVariant1ValueUnion()         {}
-func (UnionFloat) ImplementsCustomFieldUpsertValueParamsValueVariant5ValueUnion()         {}
+func (UnionFloat) ImplementsCustomFieldUpsertValueParamsValueNumberValueUnion()           {}
+func (UnionFloat) ImplementsCustomFieldUpsertValueParamsValuePercentageValueUnion()       {}
 func (UnionFloat) ImplementsMultiSelectCustomFieldValueOptionsSortOrderUnion()            {}
 func (UnionFloat) ImplementsNumberCustomFieldValueValueUnion()                            {}
 func (UnionFloat) ImplementsPercentageContributionPercentageUnion()                       {}

@@ -745,61 +745,61 @@ func (r BenefitDeductionNewParamsType) IsKnown() bool {
 }
 
 type BenefitDeductionNewParamsPlanUnion struct {
-	OfBenefitDeductionNewParamsPlanVariant0 *BenefitDeductionNewParamsPlanVariant0 `json:",omitzero,inline"`
-	OfBenefitDeductionNewParamsPlanVariant1 *BenefitDeductionNewParamsPlanVariant1 `json:",omitzero,inline"`
+	OfBenefitDeductionNewParamsPlanHealthPlan     *BenefitDeductionNewParamsPlanHealthPlan     `json:",omitzero,inline"`
+	OfBenefitDeductionNewParamsPlanRetirementPlan *BenefitDeductionNewParamsPlanRetirementPlan `json:",omitzero,inline"`
 	paramUnion
 }
 
 func (u BenefitDeductionNewParamsPlanUnion) MarshalJSON() ([]byte, error) {
-	return param.MarshalUnion(u, u.OfBenefitDeductionNewParamsPlanVariant0, u.OfBenefitDeductionNewParamsPlanVariant1)
+	return param.MarshalUnion(u, u.OfBenefitDeductionNewParamsPlanHealthPlan, u.OfBenefitDeductionNewParamsPlanRetirementPlan)
 }
 func (u *BenefitDeductionNewParamsPlanUnion) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, u)
 }
 
-type BenefitDeductionNewParamsPlanVariant0 struct {
+type BenefitDeductionNewParamsPlanHealthPlan struct {
 	// The tag of a company health plan.
-	ID   param.Field[string]                                    `json:"id" api:"required"`
-	Type param.Field[BenefitDeductionNewParamsPlanVariant0Type] `json:"type" api:"required"`
+	ID   param.Field[string]                                      `json:"id" api:"required"`
+	Type param.Field[BenefitDeductionNewParamsPlanHealthPlanType] `json:"type" api:"required"`
 }
 
-func (r BenefitDeductionNewParamsPlanVariant0) MarshalJSON() (data []byte, err error) {
+func (r BenefitDeductionNewParamsPlanHealthPlan) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 
-type BenefitDeductionNewParamsPlanVariant1 struct {
+type BenefitDeductionNewParamsPlanRetirementPlan struct {
 	// The tag of a company retirement plan.
-	ID   param.Field[string]                                    `json:"id" api:"required"`
-	Type param.Field[BenefitDeductionNewParamsPlanVariant1Type] `json:"type" api:"required"`
+	ID   param.Field[string]                                          `json:"id" api:"required"`
+	Type param.Field[BenefitDeductionNewParamsPlanRetirementPlanType] `json:"type" api:"required"`
 }
 
-func (r BenefitDeductionNewParamsPlanVariant1) MarshalJSON() (data []byte, err error) {
+func (r BenefitDeductionNewParamsPlanRetirementPlan) MarshalJSON() (data []byte, err error) {
 	return apijson.MarshalRoot(r)
 }
 
-type BenefitDeductionNewParamsPlanVariant0Type string
+type BenefitDeductionNewParamsPlanHealthPlanType string
 
 const (
-	BenefitDeductionNewParamsPlanVariant0TypeHealthPlan BenefitDeductionNewParamsPlanVariant0Type = "health_plan"
+	BenefitDeductionNewParamsPlanHealthPlanTypeHealthPlan BenefitDeductionNewParamsPlanHealthPlanType = "health_plan"
 )
 
-func (r BenefitDeductionNewParamsPlanVariant0Type) IsKnown() bool {
+func (r BenefitDeductionNewParamsPlanHealthPlanType) IsKnown() bool {
 	switch r {
-	case BenefitDeductionNewParamsPlanVariant0TypeHealthPlan:
+	case BenefitDeductionNewParamsPlanHealthPlanTypeHealthPlan:
 		return true
 	}
 	return false
 }
 
-type BenefitDeductionNewParamsPlanVariant1Type string
+type BenefitDeductionNewParamsPlanRetirementPlanType string
 
 const (
-	BenefitDeductionNewParamsPlanVariant1TypeRetirementPlan BenefitDeductionNewParamsPlanVariant1Type = "retirement_plan"
+	BenefitDeductionNewParamsPlanRetirementPlanTypeRetirementPlan BenefitDeductionNewParamsPlanRetirementPlanType = "retirement_plan"
 )
 
-func (r BenefitDeductionNewParamsPlanVariant1Type) IsKnown() bool {
+func (r BenefitDeductionNewParamsPlanRetirementPlanType) IsKnown() bool {
 	switch r {
-	case BenefitDeductionNewParamsPlanVariant1TypeRetirementPlan:
+	case BenefitDeductionNewParamsPlanRetirementPlanTypeRetirementPlan:
 		return true
 	}
 	return false
